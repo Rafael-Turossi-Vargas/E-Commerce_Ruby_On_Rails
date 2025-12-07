@@ -1,0 +1,25 @@
+<h1><%= @category.name %></h1>
+
+<p><strong>Descrição:</strong></p>
+<p><%= @category.description.presence || "Sem descrição" %></p>
+
+<hr style="margin:20px 0;">
+
+<h2>Produtos desta Categoria</h2>
+
+<% if @category.products.any? %>
+  <ul>
+    <% @category.products.each do |product| %>
+      <li style="margin-bottom:8px;">
+        <%= link_to product.name, product %> — <%= product.price_real %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Nenhum produto cadastrado nessa categoria ainda.</p>
+<% end %>
+
+<div style="margin-top:20px;">
+  <%= link_to "Editar", edit_category_path(@category), style:"margin-right:10px;" %>
+  <%= link_to "Voltar", categories_path %>
+</div>

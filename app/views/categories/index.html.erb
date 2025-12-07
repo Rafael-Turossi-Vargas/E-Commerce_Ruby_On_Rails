@@ -1,0 +1,22 @@
+<h1>Categorias</h1>
+
+<div style="margin-bottom:20px;">
+  <%= link_to "Nova Categoria", new_category_path, style:"padding:10px 16px; background:#111827; color:white; border-radius:8px; text-decoration:none;" %>
+</div>
+
+<div style="display:grid; gap:20px;">
+  <% @categories.each do |category| %>
+    <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+      <h2><%= category.name %></h2>
+      <p><%= category.description.presence || "Sem descrição" %></p>
+
+      <div style="margin-top:10px; display:flex; gap:15px;">
+        <%= link_to "Ver", category, style:"color:#2563eb;" %>
+        <%= link_to "Editar", edit_category_path(category) %>
+        <%= link_to "Excluir", category, method: :delete, data:{confirm:"Tem certeza?"}, style:"color:#b91c1c;" %>
+      </div>
+
+    </div>
+  <% end %>
+</div>

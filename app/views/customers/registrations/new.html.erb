@@ -1,0 +1,29 @@
+<h1>Criar Conta</h1>
+
+<%= form_with(model: @customer, url: customer_registration_path) do |form| %>
+
+  <div>
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :phone, "Telefone" %>
+    <%= form.text_field :phone %>
+  </div>
+
+  <div>
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Senha" %>
+    <%= form.password_field :password %>
+  </div>
+
+  <%= form.submit "Registrar" %>
+
+<% end %>
+
+<%= link_to "Entrar", new_customer_session_path %>

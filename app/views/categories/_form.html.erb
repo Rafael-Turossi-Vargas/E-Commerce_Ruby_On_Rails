@@ -1,0 +1,15 @@
+<%= form_with(model: category) do |form| %>
+
+  <div style="margin-bottom:16px;">
+    <%= form.label :name, "Nome", style:"font-weight:bold;" %>
+    <%= form.text_field :name, style:"width:100%; padding:8px; border-radius:8px; border:1px solid #ccc;" %>
+  </div>
+
+  <div style="margin-bottom:16px;">
+    <%= form.label :description, "Descrição", style:"font-weight:bold;" %>
+    <%= form.text_area :description, rows: 4, style:"width:100%; padding:8px; border-radius:8px; border:1px solid:#ccc;" %>
+  </div>
+
+  <%= form.submit "Salvar", style:"padding:10px 14px; background:#111827; color:white; border-radius:8px; border:none; cursor:pointer;" %>
+
+<% end %>

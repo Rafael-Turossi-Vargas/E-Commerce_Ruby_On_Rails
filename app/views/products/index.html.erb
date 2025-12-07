@@ -1,0 +1,19 @@
+<h1>Produtos</h1>
+
+<div style="margin-bottom: 16px;">
+  <%= link_to "Novo produto", new_product_path, style: "padding:8px 12px; background:#111827; color:white; border-radius:8px; text-decoration:none; font-size:14px;" %>
+</div>
+
+<div id="products" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px;">
+  <% @products.each do |product| %>
+    <div style="border:1px solid #e5e7eb; border-radius:10px; padding:16px; box-shadow:0 2px 4px rgba(0,0,0,0.03);">
+      <h3 style="margin-top:0; margin-bottom:8px;"><%= product.name %></h3>
+      <p style="margin:0 0 4px;"><strong>Preço:</strong> <%= product.price_real %></p>
+      <p style="margin:0 0 8px;"><strong>Categoria:</strong> <%= product.category&.name || "Sem categoria" %></p>
+
+      <div style="margin-top:8px;">
+        <%= link_to "Ver detalhes", product, style:"font-size:14px; color:#2563eb;" %>
+      </div>
+    </div>
+  <% end %>
+</div>

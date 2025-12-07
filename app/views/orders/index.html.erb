@@ -1,0 +1,29 @@
+<h1>Meus Pedidos</h1>
+
+<div style="margin-bottom: 16px;">
+  <%= link_to "Criar novo pedido", new_order_path, style: "padding:8px 12px; background:#111827; color:white; border-radius:8px; text-decoration:none;" %>
+</div>
+
+<table style="width:100%; border-collapse:collapse; margin-top:20px;">
+  <thead>
+    <tr style="background:#e5e7eb;">
+      <th style="padding:10px;">ID</th>
+      <th style="padding:10px;">Data</th>
+      <th style="padding:10px;">Total</th>
+      <th style="padding:10px;">Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;"><%= order.id %></td>
+        <td style="padding:10px;"><%= order.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+        <td style="padding:10px;"><%= order.total_real %></td>
+        <td style="padding:10px;">
+          <%= link_to "Ver detalhes", order %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

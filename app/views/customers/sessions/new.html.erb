@@ -1,0 +1,19 @@
+<h1>Entrar</h1>
+
+<%= form_with(scope: :customer, url: customer_session_path) do |form| %>
+
+  <div>
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Senha" %>
+    <%= form.password_field :password %>
+  </div>
+
+  <%= form.submit "Entrar" %>
+
+<% end %>
+
+<%= link_to "Criar conta", new_customer_registration_path %>

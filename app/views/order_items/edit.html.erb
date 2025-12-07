@@ -1,0 +1,16 @@
+<% content_for :title, "Editing order item" %>
+
+<h1>Editing order item</h1>
+
+<%= render "form", order_item: @order_item %>
+
+<br>
+
+<div>
+  <h1>Editar Item</h1>
+
+<%= render "form", order_item: @order_item %>
+
+<%= link_to "Voltar ao pedido", @order_item.order %>
+
+</div>

@@ -1,0 +1,19 @@
+<div class="order-item">
+  <%= f.label :product_id, "Produto" %>
+  <%= f.collection_select :product_id, Product.all, :id, :name %>
+
+  <%= f.label :quantity, "Qtd" %>
+  <%= f.number_field :quantity, min: 1 %>
+
+  <%= f.label :unit_price_cents, "Preço Unitário (centavos)" %>
+  <%= f.number_field :unit_price_cents, min: 1 %>
+
+  <% if f.object.persisted? %>
+    <%= f.check_box :_destroy %>
+    <%= f.label :_destroy, "Remover" %>
+  <% else %>
+    <button type="button" class="remove-item">Remover</button>
+  <% end %>
+
+  <hr>
+</div>

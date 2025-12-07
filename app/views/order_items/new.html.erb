@@ -1,0 +1,11 @@
+<% content_for :title, "New order item" %>
+
+<h1>Adicionar Item ao Pedido</h1>
+
+<%= render "form", order_item: @order_item %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar", order_path(@order_item.order_id) %>
+</div>
