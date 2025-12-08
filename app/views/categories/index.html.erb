@@ -1,85 +1,46 @@
-<h1 style="font-size: 30px; margin-bottom: 20px;">Categorias</h1>
+<div style="max-width: 900px; margin: 0 auto;">
 
-<div style="margin-bottom: 16px;">
+  <h1 style="font-size:28px; font-weight:700; margin-bottom:20px;">
+    Categorias
+  </h1>
+
   <%= link_to "Nova Categoria",
-        new_category_path,
-        style: "
-          padding: 10px 16px;
-          background: #111827;
-          color: white;
-          border-radius: 10px;
-          text-decoration: none;
-          font-weight: 600;
-        " %>
-</div>
+      new_category_path,
+      style:"
+        padding:10px 18px; background:#111827; color:white;
+        border-radius:10px; font-weight:600; font-size:14px;
+        text-decoration:none;
+      " %>
 
-<div style="
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-">
-  <% @categories.each do |category| %>
-    <div style="
-      background: white;
-      border: 1px solid #e5e7eb;
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    ">
-      
-      <h3 style="margin-top:0; margin-bottom:8px; font-size:20px;">
-        <%= category.name %>
-      </h3>
+  <div style="margin-top:24px; display:grid; gap:16px;">
 
-      <% if category.description.present? %>
-        <p style="color:#6b7280; margin-bottom:12px;">
-          <%= truncate(category.description, length: 100) %>
+    <% @categories.each do |category| %>
+      <div style="
+        background:white; padding:20px; border-radius:12px;
+        border:1px solid #e5e7eb;
+        box-shadow:0 2px 6px rgba(0,0,0,0.05);
+      ">
+        <h2 style="font-size:20px; margin:0 0 10px;">
+          <%= category.name %>
+        </h2>
+
+        <p style="font-size:14px; color:#6b7280;">
+          ID: <%= category.id %>
         </p>
-      <% else %>
-        <p style="color:#9ca3af; margin-bottom:12px;">Sem descrição.</p>
-      <% end %>
 
-      <!-- Ações -->
-      <div style="display:flex; gap:10px; margin-top:10px;">
-        
-        <%= link_to "Ver",
-              category_path(category),
-              style:"
-                padding:6px 12px;
-                background:#2563eb;
-                color:white;
-                border-radius:8px;
-                text-decoration:none;
-                font-size:14px;
-              " %>
+        <div style="margin-top:12px; display:flex; gap:10px;">
+          <%= link_to "Ver", category,
+                style:"color:#2563eb; font-weight:600;" %>
 
-        <%= link_to "Editar",
-              edit_category_path(category),
-              style:"
-                padding:6px 12px;
-                background:#f59e0b;
-                color:white;
-                border-radius:8px;
-                text-decoration:none;
-                font-size:14px;
-              " %>
+          <%= link_to "Editar", edit_category_path(category),
+                style:"color:#111827; font-weight:600;" %>
 
-        <%= button_to "Excluir",
-              category,
-              method: :delete,
-              data: { confirm: "Tem certeza que deseja excluir esta categoria?" },
-              style:"
-                padding:6px 12px;
-                background:#dc2626;
-                color:white;
-                border-radius:8px;
-                font-size:14px;
-                border:none;
-                cursor:pointer;
-              " %>
-
+          <%= link_to "Excluir",
+                category,
+                data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir?" },
+                style:"color:#dc2626; font-weight:600;" %>
+        </div>
       </div>
-
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>

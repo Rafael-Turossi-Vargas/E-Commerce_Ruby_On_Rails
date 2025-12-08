@@ -1,7 +1,15 @@
-<% content_for :title, "Novo Cliente" %>
-
-<h1 style="font-size:32px; font-weight:700; margin-bottom:20px;">
+<h1 style="font-size:26px; font-weight:700; margin-bottom:20px;">
   Novo Cliente
 </h1>
 
 <%= render "form", customer: @customer %>
+
+<br>
+
+<%= link_to "Voltar",
+      customers_path,
+      style:"
+        padding:10px 16px; background:#e5e7eb;
+        color:#111827; border-radius:10px;
+        font-weight:600;
+      " %>

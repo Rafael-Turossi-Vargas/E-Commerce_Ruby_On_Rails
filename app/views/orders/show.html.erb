@@ -1,117 +1,111 @@
 <div style="
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: 40px auto;
   background: white;
   padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
 ">
 
-  <h1 style="font-size: 30px; margin-bottom: 20px; color:#111827;">
+  <!-- TÍTULO -->
+  <h1 style="
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0f172a;
+  ">
     Pedido #<%= @order.id %>
   </h1>
 
-  <!-- Cliente -->
-  <div style="margin-bottom: 25px;">
-    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Cliente</h3>
-    <p style="font-size: 16px; color:#374151;">
-      <%= @order.customer&.name || "Cliente removido" %>
+  <!-- DADOS DO CLIENTE -->
+  <div style="
+    background:#f8fafc;
+    padding:20px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    margin-bottom:24px;
+  ">
+    <p style="font-size:16px; margin-bottom:6px;">
+      <strong>Cliente:</strong>
+      <span style="color:#334155;"><%= @order.customer.name %></span>
+    </p>
+
+    <p style="font-size:16px; margin-bottom:6px;">
+      <strong>Email:</strong>
+      <span style="color:#334155;"><%= @order.customer.email %></span>
+    </p>
+
+    <p style="font-size:17px; margin-top:12px;">
+      <strong>Total do Pedido:</strong>
+      <span style="color:#16a34a; font-weight:700;">
+        R$ <%= format('%.2f', @order.total || 0).gsub('.', ',') %>
+      </span>
     </p>
   </div>
 
-  <!-- Status -->
-  <div style="margin-bottom: 25px;">
-    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Status</h3>
+  <!-- TÍTULO DOS ITENS -->
+  <h2 style="
+    font-size:22px;
+    margin-top:15px;
+    margin-bottom:15px;
+    color:#1e293b;
+  ">
+    Itens do Pedido
+  </h2>
 
-    <span style="
-      padding:6px 12px;
-      background:#e0f2fe;
-      color:#0369a1;
-      border-radius:8px;
-      font-size:14px;
-      font-weight:600;
+  <!-- LISTA DE ITENS -->
+  <% @order.order_items.each do |item| %>
+    <div style="
+      background:#ffffff;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid #e2e8f0;
+      margin-bottom:18px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.04);
     ">
-      <%= @order.status.presence || "Pendente" %>
-    </span>
-  </div>
+      <p style="font-size:16px; margin-bottom:8px;">
+        <strong>Produto:</strong> <%= item.product.name %>
+      </p>
 
-  <!-- Itens -->
-  <div style="margin-top: 30px;">
-    <h2 style="font-size: 22px; margin-bottom: 16px;">Itens do Pedido</h2>
+      <p style="font-size:16px; margin-bottom:8px;">
+        <strong>Quantidade:</strong> <%= item.quantity %>
+      </p>
 
-    <table style="width:100%; border-collapse: collapse;">
-      <thead style="background:#f3f4f6;">
-        <tr>
-          <th style="padding:12px; text-align:left;">Produto</th>
-          <th style="padding:12px; text-align:center;">Qtd</th>
-          <th style="padding:12px; text-align:right;">Preço Unit.</th>
-          <th style="padding:12px; text-align:right;">Subtotal</th>
-        </tr>
-      </thead>
+      <p style="font-size:16px; margin-bottom:8px;">
+        <strong>Preço Unitário:</strong>
+        R$ <%= format('%.2f', item.unit_price || 0).gsub('.', ',') %>
+      </p>
 
-      <tbody>
-        <% @order.order_items.each do |item| %>
-          <tr style="border-bottom:1px solid #e5e7eb;">
-            <td style="padding:12px;">
-              <%= item.product&.name || "Produto removido" %>
-            </td>
-
-            <td style="padding:12px; text-align:center;">
-              <%= item.quantity %>
-            </td>
-
-            <td style="padding:12px; text-align:right;">
-              <%= number_to_currency(item.unit_price_cents / 100.0, unit: "R$ ") %>
-            </td>
-
-            <td style="padding:12px; text-align:right; font-weight:600;">
-              <%= number_to_currency(item.subtotal, unit: "R$ ") %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-
-    <!-- Total -->
-    <div style="text-align:right; margin-top:20px; font-size:20px; font-weight:700; color:#111827;">
-      Total: <%= number_to_currency(@order.total, unit: "R$ ") %>
+      <p style="
+        font-size:17px;
+        font-weight:700;
+        color:#16a34a;
+        margin-top:10px;
+      ">
+        <strong>Subtotal:</strong>
+        R$ <%= format('%.2f', item.subtotal).gsub('.', ',') %>
+      </p>
     </div>
-  </div>
+  <% end %>
 
-  <!-- Botões -->
-  <div style="margin-top:32px; display:flex; gap:12px;">
-    <%= link_to "Voltar",
-          orders_path,
-          style:"
-            padding:10px 16px;
-            background:#e5e7eb;
-            color:#111827;
-            border-radius:10px;
-            text-decoration:none;
-            font-weight:600;
-          " %>
+  <hr style="margin:28px 0; border-top:1px solid #e5e7eb;">
 
-    <%= link_to "Editar Pedido",
-          edit_order_path(@order),
-          style:"
-            padding:10px 16px;
-            background:#2563eb;
-            color:white;
-            border-radius:10px;
-            text-decoration:none;
-            font-weight:600;
-          " %>
+  <!-- BOTÃO VOLTAR -->
+  <%= link_to "Voltar",
+        orders_path,
+        style: "
+          display:inline-block;
+          padding:12px 22px;
+          background:#2563eb;
+          color:white;
+          font-size:15px;
+          border-radius:10px;
+          text-decoration:none;
+          font-weight:600;
+          transition:0.2s;
+        ",
+        onmouseover: "this.style.background='#1e40af'",
+        onmouseout: "this.style.background='#2563eb'"
+  %>
 
-    <%= link_to "Excluir",
-          @order,
-          data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" },
-          style:"
-            padding:10px 16px;
-            background:#dc2626;
-            color:white;
-            border-radius:10px;
-            text-decoration:none;
-            font-weight:600;
-          " %>
-  </div>
 </div>

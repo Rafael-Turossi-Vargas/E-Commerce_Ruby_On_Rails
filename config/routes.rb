@@ -17,13 +17,14 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "/", to: "dashboard#index"
+
     resources :products
     resources :categories
-    resources :orders
-    resources :customers
     resources :orders do
-  get :new_item, on: :collection
-end
+      get :new_item, on: :collection
+    end
 
+    # AJUSTE DAS ROTAS DE CLIENTES
+    resources :customers, only: [:index, :destroy]
   end
 end

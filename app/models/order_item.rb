@@ -2,7 +2,8 @@ class OrderItem < ApplicationRecord
   belongs_to :order
   belongs_to :product
 
+  # subtotal em decimal
   def subtotal
-    (unit_price_cents * quantity) / 100.0
+    (unit_price || 0) * quantity
   end
 end

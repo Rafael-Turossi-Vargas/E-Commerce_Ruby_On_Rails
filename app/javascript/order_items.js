@@ -1,23 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const addBtn = document.querySelector("#add-item-btn");
-  const container = document.querySelector("#items-container");
+  const container = document.getElementById("items-container");
+  if (!container) return;
 
-  if (!addBtn || !container) return;
+  const template = container.dataset.template;
+  const addBtn = document.getElementById("add-item-btn");
 
   addBtn.addEventListener("click", () => {
-    const timestamp = new Date().getTime();
-
-    // Constrói template de item
-    const template = container.dataset.template
-      .replace(/NEW_RECORD/g, timestamp);
-
-    container.insertAdjacentHTML("beforeend", template);
+    const newItem = template.replace(/NEW_RECORD/g, Date.now());
+    container.insertAdjacentHTML("beforeend", newItem);
   });
 
-  // Remover item dinamicamente
   document.addEventListener("click", (e) => {
     if (e.target.classList.contains("remove-item")) {
-      e.target.closest(".order-item").remove();
+      const item = e.target.closest(".order-item");
+      item.remove();
     }
   });
 });

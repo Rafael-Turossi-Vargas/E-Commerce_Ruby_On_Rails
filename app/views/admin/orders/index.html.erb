@@ -1,0 +1,48 @@
+<div style="
+  max-width: 1100px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 35px;
+">
+
+  <h1 style="font-size: 26px; font-weight:700; margin-bottom: 25px;">Gerenciar Pedidos</h1>
+
+  <table style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr style="background:#f3f4f6;">
+        <th style="padding:12px; font-weight:600;">Pedido</th>
+        <th style="padding:12px; font-weight:600;">Cliente</th>
+        <th style="padding:12px; font-weight:600;">Total</th>
+        <th style="padding:12px; font-weight:600;">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:12px;">#<%= order.id %></td>
+          <td style="padding:12px;"><%= order.customer.name %></td>
+          <td style="padding:12px;">R$ <%= format('%.2f', order.total).gsub('.', ',') %></td>
+
+          <td style="padding:12px; display:flex; gap:10px;">
+            <%= link_to "Ver",
+                admin_order_path(order),
+                style:"
+                  padding:8px 14px;
+                  background:#2563eb;
+                  color:white;
+                  border-radius:8px;
+                  text-decoration:none;
+                  font-weight:600;
+                "
+            %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>
+
+</div>

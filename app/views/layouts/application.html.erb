@@ -2,140 +2,158 @@
 <html>
   <head>
     <title>E-commerce Pro</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <%= javascript_importmap_tags %>
 
-    <!-- Tipografia global -->
-    <style>
-      body {
-        font-family: 'Inter', system-ui, sans-serif;
-        margin: 0;
-        background: #f5f6fa;
-        color: #1f2937;
-      }
+    <%= stylesheet_link_tag "application", media: "all" %>
+    <%= javascript_include_tag "application" %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-      a { text-decoration: none; }
-
-      .container {
-        max-width: 1100px;
-        margin: 40px auto;
-        background: white;
-        padding: 32px;
-        border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-      }
-
-      /* HEADER */
-      header {
-        background: #0f172a;
-        color: white;
-        padding: 18px 32px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      }
-
-      header h1 {
-        font-size: 22px;
-        font-weight: 700;
-        margin: 0;
-      }
-
-      nav a {
-        color: #e2e8f0;
-        margin-left: 22px;
-        font-size: 15px;
-        transition: 0.2s;
-      }
-
-      nav a:hover {
-        color: white;
-      }
-
-      /* ESTILO DO BOTÃO SAIR */
-      .logout-form {
-        display: inline;
-        margin-left: 22px;
-      }
-
-      .logout-link {
-        background: none;
-        border: none;
-        color: #f87171;
-        font-size: 15px;
-        cursor: pointer;
-        font-weight: 600;
-        padding: 0;
-      }
-
-      .logout-link:hover {
-        color: #ef4444;   /* vermelho mais forte */
-        text-decoration: underline;
-      }
-
-      /* FLASH MESSAGES */
-      .flash-message {
-        padding: 14px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        font-weight: 500;
-      }
-
-      .flash-notice {
-        background: #d1fae5;
-        color: #065f46;
-      }
-
-      .flash-alert {
-        background: #fee2e2;
-        color: #b91c1c;
-      }
-    </style>
   </head>
 
-  <body>
+  <!-- ---------------------------------------------- -->
+  <!--  BODY COM CLASSE DE TEMA                       -->
+  <!-- ---------------------------------------------- -->
+  <body class="light">
+  <canvas id="particles"></canvas>
 
-    <!-- HEADER -->
-    <header>
-      <h1>E-commerce Pro</h1>
+    <!-- =======================================================
+         CABEÇALHO FIXO / COM BOTÃO DE TEMA
+    ======================================================= -->
+    <header style="background:#0a0f1f; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:26px; color:white;">⚡</span>
+        <h2 style="color:white; margin:0;">E-commerce Pro</h2>
+      </div>
 
-      <% if customer_signed_in? %>
-        <nav>
-          <span style="opacity: 0.85;">Olá, <%= current_customer.name || current_customer.email %></span>
+      <nav style="display:flex; align-items:center; gap:25px;">
+        <%= link_to "Produtos", products_path, style:"color:white;" %>
+        <%= link_to "Categorias", categories_path, style:"color:white;" %>
+        <%= link_to "Pedidos", orders_path, style:"color:white;" %>
 
-          <a href="<%= products_path %>">Produtos</a>
-          <a href="<%= categories_path %>">Categorias</a>
-          <a href="<%= orders_path %>">Pedidos</a>
-          <a href="<%= admin_path %>">Admin</a>
+        <% if current_customer&.admin? %>
+          <%= link_to "Admin", admin_path, style:"color:white;" %>
+        <% end %>
 
-          <!-- BOTÃO SAIR -->
-          <%= button_to "Sair",
-                destroy_customer_session_path,
-                method: :delete,
-                class: "logout-link",
-                form: { class: "logout-form" }
-          %>
+        <%= link_to "Sair", destroy_customer_session_path, data:{ turbo_method: :delete }, style:"color:#ff4d4d;" %>
 
-        </nav>
-      <% end %>
+        <!-- BOTÃO DE TEMA -->
+        <button onclick="toggleTheme()" 
+                class="theme-toggle"
+                style="border:none; background:rgba(255,255,255,0.15); padding:10px 14px; border-radius:10px; cursor:pointer;">
+          <span id="themeIcon" style="font-size:20px; color:white;">🌙</span>
+        </button>
+      </nav>
     </header>
 
-    <!-- FLASHES -->
-    <div class="container">
-      <% if notice.present? %>
-        <div class="flash-message flash-notice"><%= notice %></div>
-      <% end %>
+    <!-- Espaço abaixo do cabeçalho -->
+    <div style="height:35px;"></div>
 
-      <% if alert.present? %>
-        <div class="flash-message flash-alert"><%= alert %></div>
-      <% end %>
-
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
       <%= yield %>
-    </div>
+    </main>
+
+    <!-- =======================================================
+         SCRIPT DO TEMA GLOBAL
+    ======================================================= -->
+    <script>
+      // Carrega tema salvo ao iniciar
+      document.addEventListener("DOMContentLoaded", () => {
+        const saved = localStorage.getItem("theme") || "light";
+        document.body.classList.add(saved);
+        document.getElementById("themeIcon").textContent = saved === "dark" ? "☀️" : "🌙";
+      });
+
+      function toggleTheme() {
+        const icon = document.getElementById("themeIcon");
+
+        if (document.body.classList.contains("dark")) {
+          document.body.classList.replace("dark", "light");
+          localStorage.setItem("theme", "light");
+          icon.textContent = "🌙";
+        } else {
+          document.body.classList.replace("light", "dark");
+          localStorage.setItem("theme", "dark");
+          icon.textContent = "☀️";
+        }
+      }
+    </script>
+
+    <script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = 200;
+}
+resize();
+window.onresize = resize;
+
+let particles = [];
+const maxParticles = 60;
+
+function createParticles() {
+  particles = [];
+  for (let i = 0; i < maxParticles; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      speedX: (Math.random() - 0.5) * 0.4,
+      speedY: (Math.random() - 0.5) * 0.4,
+    });
+  }
+}
+createParticles();
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p) => {
+    ctx.beginPath();
+
+    // Cor muda conforme tema ativo
+    let isDark = document.body.classList.contains("dark");
+    ctx.fillStyle = isDark ? "rgba(150, 180, 255, 0.7)" : "rgba(90, 90, 90, 0.35)";
+
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+  });
+
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// recriar partículas quando tema mudar
+window.toggleTheme = function() {
+  const icon = document.getElementById("themeIcon");
+
+  if (document.body.classList.contains("dark")) {
+    document.body.classList.replace("dark", "light");
+    localStorage.setItem("theme", "light");
+    icon.textContent = "🌙";
+  } else {
+    document.body.classList.replace("light", "dark");
+    localStorage.setItem("theme", "dark");
+    icon.textContent = "☀️";
+  }
+
+  createParticles();
+};
+</script>
+
 
   </body>
 </html>

@@ -1,9 +1,17 @@
 class ProductsController < ApplicationController
+  before_action :set_product, only: %i[show edit update destroy]
   before_action :authenticate_customer!
-  before_action :set_product, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @products = Product.all
+    # Busca
+    if params[:q].present?
+      @products = Product.where("name LIKE ?", "%#{params[:q]}%").order(:created_at)
+    else
+      @products = Product.all.order(:created_at)
+    end
+
+    # Carrossel
+    @recent_products = Product.order(created_at: :desc).limit(10)
   end
 
   def show; end
@@ -12,16 +20,17 @@ class ProductsController < ApplicationController
     @product = Product.new
   end
 
+  def edit; end
+
   def create
     @product = Product.new(product_params)
+
     if @product.save
-      redirect_to @product, notice: "Produto criado!"
+      redirect_to @product, notice: "Produto criado com sucesso!"
     else
       render :new
     end
   end
-
-  def edit; end
 
   def update
     if @product.update(product_params)
@@ -32,8 +41,15 @@ class ProductsController < ApplicationController
   end
 
   def destroy
-    @product.destroy
-    redirect_to products_path, notice: "Produto removido!"
+    if @product.destroy
+      redirect_to products_path, notice: "Produto removido!"
+    else
+      msg = @product.errors.full_messages.to_sentence.presence ||
+            "Não foi possível remover: o produto está em pedidos."
+      redirect_to @product, alert: msg
+    end
+  rescue ActiveRecord::InvalidForeignKey
+    redirect_to @product, alert: "Este produto não pode ser removido pois está vinculado a pedidos."
   end
 
   private
@@ -43,6 +59,7 @@ class ProductsController < ApplicationController
   end
 
   def product_params
-    params.require(:product).permit(:name, :description, :price_cents, :category_id)
+    params.require(:product)
+          .permit(:name, :description, :price, :category_id, :stock)
   end
 end

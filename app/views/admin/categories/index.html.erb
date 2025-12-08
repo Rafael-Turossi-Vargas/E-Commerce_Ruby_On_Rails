@@ -1,0 +1,58 @@
+<div style="
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 35px;
+">
+
+  <h1 style="font-size: 26px; font-weight:700; margin-bottom: 25px;">Gerenciar Categorias</h1>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background:#f3f4f6;">
+        <th style="padding:12px; font-weight:600;">Nome</th>
+        <th style="padding:12px; font-weight:600;">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:12px;"><%= category.name %></td>
+
+          <td style="padding:12px; display:flex; gap:10px;">
+            <%= link_to "Editar", edit_category_path(category),
+                style:"
+                  padding:8px 14px;
+                  background:#2563eb;
+                  color:white;
+                  border-radius:8px;
+                  text-decoration:none;
+                  font-weight:600;
+                "
+            %>
+
+            <%= button_to "Excluir",
+                  category_path(category),
+                  method: :delete,
+                  data: { confirm: "Excluir categoria?" },
+                  style:"
+                    padding:8px 14px;
+                    background:#dc2626;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                    font-weight:600;
+                  "
+            %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>
+
+</div>

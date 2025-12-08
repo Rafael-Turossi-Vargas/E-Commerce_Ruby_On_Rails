@@ -1,0 +1,40 @@
+<div style="max-width: 900px; margin: 40px auto; background: white; padding: 30px; border-radius: 14px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+
+  <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 20px;">
+    Pedido #<%= @order.id %>
+  </h1>
+
+  <p><strong>Cliente:</strong> <%= @order.customer.name %></p>
+  <p><strong>E-mail:</strong> <%= @order.customer.email %></p>
+
+  <hr style="margin: 20px 0;">
+
+  <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 10px;">Itens do Pedido</h2>
+
+  <% @order.order_items.each do |item| %>
+    <div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:10px;">
+      <p><strong>Produto:</strong> <%= item.product.name %></p>
+      <p><strong>Qtd:</strong> <%= item.quantity %></p>
+      <p><strong>Preço Unitário:</strong> 
+        <%= number_to_currency(item.unit_price, unit: "R$", separator: ",", delimiter: ".") %>
+      </p>
+      <p><strong>Subtotal:</strong> 
+        <%= number_to_currency(item.subtotal, unit: "R$", separator: ",", delimiter: ".") %>
+      </p>
+    </div>
+  <% end %>
+
+  <hr style="margin: 20px 0;">
+
+  <p style="font-size: 18px; font-weight: 700;">
+    Total do Pedido: 
+    <span style="color: #059669;">
+      <%= number_to_currency(@order.total, unit: "R$", separator: ",", delimiter: ".") %>
+    </span>
+  </p>
+
+  <%= link_to "Voltar", admin_orders_path, 
+        style: "display:inline-block; margin-top:20px; padding:10px 20px;
+                background:#2563eb; color:white; border-radius:8px; text-decoration:none;" %>
+</div>

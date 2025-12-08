@@ -1,0 +1,63 @@
+<div style="
+  max-width: 1050px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 35px;
+">
+
+  <h1 style="font-size: 26px; font-weight:700; margin-bottom: 25px; color:#111827;">
+    Gerenciar Produtos
+  </h1>
+
+  <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+      <tr style="background: #f3f4f6; text-align: left;">
+        <th style="padding: 12px 14px; font-weight:600;">Nome</th>
+        <th style="padding: 12px 14px; font-weight:600;">Categoria</th>
+        <th style="padding: 12px 14px; font-weight:600;">Preço</th>
+        <th style="padding: 12px 14px; font-weight:600;">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @products.each do |product| %>
+        <tr style="border-bottom: 1px solid #e5e7eb;">
+          <td style="padding: 12px 14px;"><%= product.name %></td>
+          <td style="padding: 12px 14px;"><%= product.category&.name || "Sem categoria" %></td>
+          <td style="padding: 12px 14px;">R$ <%= format('%.2f', product.price).gsub('.', ',') %></td>
+
+          <td style="padding: 12px 14px; display:flex; gap:10px;">
+            <%= link_to "Editar", edit_product_path(product),
+                style:"
+                  padding:8px 14px;
+                  background:#2563eb;
+                  color:white;
+                  border-radius:8px;
+                  text-decoration:none;
+                  font-weight:600;
+                "
+            %>
+
+            <%= button_to "Excluir",
+                  product_path(product),
+                  method: :delete,
+                  data: { confirm: "Excluir este produto?" },
+                  style:"
+                    padding:8px 14px;
+                    background:#dc2626;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                    font-weight:600;
+                  "
+            %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+</div>

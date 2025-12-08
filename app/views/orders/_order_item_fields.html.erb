@@ -1,48 +1,23 @@
 <div class="order-item" style="
   padding:15px; margin-bottom:15px;
-  border:1px solid #e5e7eb; border-radius:10px;
-  background:white;
+  border:1px solid #e5e7eb; border-radius:10px; background:white;
 ">
 
-  <div style="margin-bottom:12px;">
-    <%= f.label :product_id, "Produto", style:"font-weight:600;" %><br>
-    <%= f.collection_select :product_id, Product.all, :id, :name,
-          {}, 
-          style: "
-            width:100%; padding:10px; border:1px solid #d1d5db;
-            border-radius:8px; font-size:15px;
-          " %>
-  </div>
+  <%= f.label :product_id, "Produto" %>
+  <%= f.collection_select :product_id, Product.all, :id, :name,
+        {}, style:"width:100%; padding:10px; margin-bottom:10px;" %>
 
-  <div style="margin-bottom:12px;">
-    <%= f.label :quantity, "Quantidade", style:"font-weight:600;" %><br>
-    <%= f.number_field :quantity,
-          value: f.object.quantity || 1,
-          min: 1,
-          style: "
-            width:100%; padding:10px; border:1px solid #d1d5db;
-            border-radius:8px; font-size:15px;
-          " %>
-  </div>
+  <%= f.label :quantity, "Quantidade" %>
+  <%= f.number_field :quantity, min: 1,
+        style:"width:100%; padding:10px; margin-bottom:10px;" %>
 
-  <div style="margin-bottom:12px;">
-    <%= f.label :unit_price_cents, "Preço unitário (R$)", style:"font-weight:600;" %><br>
-    <%= f.number_field :unit_price_cents,
-          value: f.object.unit_price_cents || 0,
-          step: 100,
-          min: 0,
-          style: "
-            width:100%; padding:10px; border:1px solid #d1d5db;
-            border-radius:8px; font-size:15px;
-          " %>
-  </div>
+  <%= f.label :unit_price, "Preço unitário (R$)" %>
+  <%= f.number_field :unit_price, step: 0.01,
+        style:"width:100%; padding:10px; margin-bottom:10px;" %>
 
-  <button type="button" class="remove-item" style="
-    background:#ef4444; color:white; border:none;
-    padding:8px 12px; border-radius:8px; cursor:pointer;
-    font-size:14px;
-  ">
-    Remover Item
+  <button type="button" class="remove-item"
+          style="background:#dc2626; color:white; padding:8px; border-radius:6px;">
+    Remover
   </button>
 
 </div>
