@@ -1,50 +1,69 @@
 class OrdersController < ApplicationController
-before_action :authenticate_customer!
-before_action :set_order, only: [:show, :edit, :update, :destroy]
+  before_action :authenticate_customer!
+  before_action :set_order, only: [:show, :edit, :update, :destroy]
 
-def index
-@orders = current_customer.orders
-end
+  def index
+    @orders = Order.all
+  end
 
-def show
-@items = @order.order_items
-end
+  def show
+  end
 
-def new
-@order = current_customer.orders.new
-end
+  def new
+    @order = Order.new
+    @order.order_items.build
+  end
 
-def create
-@order = current_customer.orders.new(order_params)
-if @order.save
-redirect_to @order, notice: "Pedido criado!"
-else
-render :new
-end
-end
+  def new_item
+    @item = OrderItem.new
+    @index = params[:index].to_i
+    render partial: "item_fields", locals: { item: @item, index: @index, f: nil }
+  end
 
-def edit; end
+  def create
+    @order = Order.new(order_params)
+    @order.calculate_total
 
-def update
-if @order.update(order_params)
-redirect_to @order, notice: "Pedido atualizado!"
-else
-render :edit
-end
-end
+    if @order.save
+      redirect_to @order, notice: "Pedido criado com sucesso!"
+    else
+      render :new
+    end
+  end
 
-def destroy
-@order.destroy
-redirect_to orders_path, notice: "Pedido removido!"
-end
+  def edit
+    @order.order_items.build if @order.order_items.empty?
+  end
 
-private
+  def update
+    @order.assign_attributes(order_params)
+    @order.calculate_total
 
-def set_order
-@order = current_customer.orders.find(params[:id])
-end
+    if @order.save
+      redirect_to @order, notice: "Pedido atualizado!"
+    else
+      render :edit
+    end
+  end
 
-def order_params
-params.require(:order).permit(:status, :total_price)
-end
+  def destroy
+    @order.destroy
+    redirect_to orders_path, notice: "Pedido removido!"
+  end
+
+  private
+
+  def set_order
+    @order = Order.find(params[:id])
+  end
+
+  def order_params
+    params.require(:order).permit(
+      :customer_id,
+      :status,
+      order_items_attributes: [
+        :id, :product_id, :quantity, :unit_price_cents, :_destroy
+      ]
+    )
+  end
 end

@@ -1,5 +1,18 @@
-<h1>Novo Pedido</h1>
+<% content_for :title, "Novo Pedido" %>
 
-<%= render "form", order: @order %>
+<div style="
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+">
 
-<%= link_to "Voltar", orders_path %>
+  <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 20px;">
+    Criar Novo Pedido
+  </h1>
+
+  <%= render "form", order: @order %>
+
+</div>

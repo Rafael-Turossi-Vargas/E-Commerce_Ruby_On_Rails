@@ -1,57 +1,104 @@
+<% content_for :title, "Criar conta" %>
+
 <div style="
-  max-width: 500px;
+  max-width: 480px;
   margin: 60px auto;
   background: white;
-  padding: 35px;
+  padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  font-family: system-ui, sans-serif;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 ">
 
-  <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px; color: #111827;">
-    Criar Conta
+  <h2 style="
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:700;
+  ">
+    Criar nova conta
   </h2>
 
-  <%= form_with model: resource, url: registration_path(resource_name), local: true do |f| %>
+  <%= form_with(model: resource, url: registration_path(resource_name), local: true) do |f| %>
 
-    <div style="margin-bottom: 16px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">E-mail</label>
-      <%= f.email_field :email, autofocus: true, required: true,
-          style: 'width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #d1d5db;' %>
+    <!-- Nome -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :name, "Nome completo", style: "font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.text_field :name,
+            autofocus: true,
+            required: true,
+            style: "
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
     </div>
 
-    <div style="margin-bottom: 16px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">Senha</label>
+    <!-- Email -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :email, "Email", style:"font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.email_field :email,
+            required: true,
+            style:"
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
+    </div>
+
+    <!-- Senha -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :password, "Senha (mínimo 6 caracteres)", style:"font-weight:600; display:block; margin-bottom:6px;" %>
       <%= f.password_field :password,
-            autocomplete: "new-password",
-            style: 'width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #d1d5db;' %>
+            required: true,
+            style:"
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
     </div>
 
-    <div style="margin-bottom: 20px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">Confirmar senha</label>
+    <!-- Confirmar Senha -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :password_confirmation, "Confirmar senha", style:"font-weight:600; display:block; margin-bottom:6px;" %>
       <%= f.password_field :password_confirmation,
-            autocomplete: "new-password",
-            style: 'width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #d1d5db;' %>
+            required: true,
+            style:"
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
     </div>
 
-    <%= f.submit "Criar Conta", style: "
-        width: 100%;
-        padding: 12px;
-        background: #2563eb;
-        border: none;
-        color: white;
-        border-radius: 8px;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        margin-bottom: 15px;
-      " %>
+    <!-- Botão Criar Conta -->
+    <div style="margin-top: 24px;">
+      <%= f.submit "Criar Conta",
+            style:"
+              width: 100%;
+              background:#2563eb;
+              color:white;
+              padding:12px;
+              border-radius:10px;
+              font-size:16px;
+              font-weight:600;
+              cursor:pointer;
+              border:none;
+            " %>
+    </div>
 
   <% end %>
 
-  <div style="text-align: center; margin-top: 20px;">
-    <%= link_to "Entrar", new_session_path(resource_name),
-          style: 'color: #2563eb; text-decoration: none; font-weight: 500;' %>
+  <!-- Links -->
+  <div style="margin-top: 20px; text-align:center; font-size:14px;">
+    <%= link_to "Já tenho conta — fazer login", new_session_path(resource_name),
+          style: "color:#2563eb; font-weight:600;" %>
   </div>
 
 </div>

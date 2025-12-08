@@ -1,25 +1,77 @@
-<div style="background:white; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); max-width:700px; margin:auto;">
-  
-  <h1><%= @product.name %></h1>
+<div style="
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+">
 
-  <p style="margin-top:20px;">
-    <strong>Preço:</strong> <%= @product.price_real %>
+  <!-- Nome do Produto -->
+  <h1 style="font-size: 32px; margin-bottom: 10px; color:#111827;">
+    <%= @product.name %>
+  </h1>
+
+  <!-- Categoria -->
+  <p style="margin:0; color:#6b7280; font-size:15px;">
+    Categoria:
+    <strong><%= @product.category&.name || "Sem categoria" %></strong>
   </p>
 
-  <p>
-    <strong>Categoria:</strong> <%= @product.category.name %>
+  <!-- Preço -->
+  <p style="margin-top:14px; font-size:24px; color:#111827; font-weight:600;">
+    <%= number_to_currency(@product.price_cents / 100.0, unit: "R$", separator: ",", delimiter: ".") %>
   </p>
 
-  <p>
-    <strong>Descrição:</strong> <%= @product.description.presence || "Sem descrição" %>
+  <hr style="margin:20px 0; border-top:1px solid #e5e7eb;">
+
+  <!-- Descrição -->
+  <h3 style="font-size:20px; margin-bottom:10px;">Descrição</h3>
+  <p style="color:#374151; line-height:1.5; font-size:16px;">
+    <%= @product.description.presence || "Nenhuma descrição disponível." %>
   </p>
 
-  <hr style="margin:20px 0;">
+  <hr style="margin:24px 0; border-top:1px solid #e5e7eb;">
 
-  <div style="display:flex; gap:20px;">
-    <%= link_to "Editar", edit_product_path(@product), style:"padding:8px 12px; background:#111827; color:white; border-radius:8px; text-decoration:none;" %>
-    <%= link_to "Voltar", products_path, style:"padding:8px 12px; background:#4b5563; color:white; border-radius:8px; text-decoration:none;" %>
-    <%= button_to "Excluir", @product, method: :delete, data:{confirm:"Tem certeza?"}, style:"padding:8px 12px; background:#b91c1c; color:white; border-radius:8px;" %>
+  <!-- Botões -->
+  <div style="display:flex; gap:12px;">
+
+    <%= link_to "Voltar",
+          products_path,
+          style:"
+            padding:12px 18px;
+            background:#e5e7eb;
+            color:#111827;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+
+    <%= link_to "Editar Produto",
+          edit_product_path(@product),
+          style:"
+            padding:12px 18px;
+            background:#2563eb;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+
+    <%= button_to "Excluir",
+          @product,
+          method: :delete,
+          data: { confirm: "Tem certeza que deseja excluir este produto?" },
+          style:"
+            padding:12px 18px;
+            background:#dc2626;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-weight:600;
+            cursor:pointer;
+          " %>
+
   </div>
 
 </div>

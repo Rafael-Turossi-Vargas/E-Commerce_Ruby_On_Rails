@@ -21,5 +21,9 @@ Rails.application.routes.draw do
     resources :categories
     resources :orders
     resources :customers
+    resources :orders do
+  get :new_item, on: :collection
+end
+
   end
 end

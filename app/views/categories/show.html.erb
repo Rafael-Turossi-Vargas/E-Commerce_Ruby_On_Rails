@@ -1,25 +1,125 @@
-<h1><%= @category.name %></h1>
+<div style="
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+">
 
-<p><strong>Descrição:</strong></p>
-<p><%= @category.description.presence || "Sem descrição" %></p>
+  <!-- Título da Categoria -->
+  <h1 style="font-size: 32px; margin-bottom: 10px; color:#111827;">
+    <%= @category.name %>
+  </h1>
 
-<hr style="margin:20px 0;">
+  <!-- Descrição -->
+  <p style="color:#374151; font-size: 16px; margin-bottom: 20px;">
+    <%= @category.description.presence || "Nenhuma descrição cadastrada para esta categoria." %>
+  </p>
 
-<h2>Produtos desta Categoria</h2>
+  <!-- Botões -->
+  <div style="display:flex; gap:12px; margin-bottom: 25px;">
+    
+    <%= link_to "Editar Categoria",
+          edit_category_path(@category),
+          style:"
+            padding:10px 16px;
+            background:#2563eb;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
 
-<% if @category.products.any? %>
-  <ul>
-    <% @category.products.each do |product| %>
-      <li style="margin-bottom:8px;">
-        <%= link_to product.name, product %> — <%= product.price_real %>
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>Nenhum produto cadastrado nessa categoria ainda.</p>
-<% end %>
+    <%= button_to "Excluir Categoria",
+          @category,
+          method: :delete,
+          data: { confirm: 'Tem certeza que deseja excluir esta categoria?' },
+          style:"
+            padding:10px 16px;
+            background:#dc2626;
+            color:white;
+            border-radius:10px;
+            border:none;
+            font-weight:600;
+            cursor:pointer;
+          " %>
 
-<div style="margin-top:20px;">
-  <%= link_to "Editar", edit_category_path(@category), style:"margin-right:10px;" %>
-  <%= link_to "Voltar", categories_path %>
+    <%= link_to "Voltar",
+          categories_path,
+          style:"
+            padding:10px 16px;
+            background:#e5e7eb;
+            color:#111827;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+  </div>
+
+  <hr style="margin: 25px 0; border-top:1px solid #e5e7eb;">
+
+  <!-- Produtos da categoria -->
+  <h2 style="font-size: 26px; margin-bottom: 16px;">Produtos desta Categoria</h2>
+
+  <% if @category.products.any? %>
+    <div style="
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    ">
+      <% @category.products.each do |product| %>
+
+        <div style="
+          background:white;
+          border:1px solid #e5e7eb;
+          padding:20px;
+          border-radius:12px;
+          box-shadow:0 2px 6px rgba(0,0,0,0.05);
+        ">
+          
+          <h3 style="margin:0 0 8px;font-size:20px;">
+            <%= product.name %>
+          </h3>
+
+          <p style="margin:0 0 4px; color:#6b7280;">
+            Preço:
+            <strong>
+              <%= number_to_currency(product.price_cents / 100.0, unit: "R$", separator: ",", delimiter: ".") %>
+            </strong>
+          </p>
+
+          <div style="margin-top:10px;">
+            <%= link_to "Ver Produto",
+                  product_path(product),
+                  style:"
+                    padding:8px 14px;
+                    background:#111827;
+                    color:white;
+                    border-radius:8px;
+                    text-decoration:none;
+                    font-size:14px;
+                    font-weight:600;
+                  " %>
+          </div>
+        </div>
+
+      <% end %>
+    </div>
+
+  <% else %>
+
+    <p style="
+      padding:14px;
+      background:#f3f4f6;
+      color:#6b7280;
+      border-radius:10px;
+      text-align:center;
+      font-size:15px;
+    ">
+      Nenhum produto cadastrado nesta categoria.
+    </p>
+
+  <% end %>
+
 </div>

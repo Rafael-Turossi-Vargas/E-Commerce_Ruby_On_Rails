@@ -2,18 +2,9 @@ class Order < ApplicationRecord
   belongs_to :customer
   has_many :order_items, dependent: :destroy
 
-  before_save :calculate_total
+  accepts_nested_attributes_for :order_items, allow_destroy: true
 
   def calculate_total
-    self.total = order_items.sum(&:subtotal)
-  end
-
-  def total_real
-    ActionController::Base.helpers.number_to_currency(
-      total,
-      unit: "R$ ",
-      separator: ",",
-      delimiter: "."
-    )
+    self.total = order_items.map(&:subtotal).sum
   end
 end

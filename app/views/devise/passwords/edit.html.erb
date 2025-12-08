@@ -1,0 +1,80 @@
+<% content_for :title, "Redefinir Senha" %>
+
+<div style="
+  max-width: 480px;
+  margin: 60px auto;
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+">
+
+  <h2 style="
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:700;
+  ">
+    Redefinir Senha
+  </h2>
+
+  <%= form_with(model: resource, url: password_path(resource_name), local: true) do |f| %>
+
+    <%= f.hidden_field :reset_password_token %>
+
+    <!-- Nova Senha -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :password, "Nova senha", style: "font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.password_field :password,
+            autofocus: true,
+            autocomplete: "new-password",
+            required: true,
+            style:"
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
+    </div>
+
+    <!-- Confirmar Senha -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :password_confirmation, "Confirmar nova senha", style: "font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.password_field :password_confirmation,
+            autocomplete: "new-password",
+            required: true,
+            style:"
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
+    </div>
+
+    <!-- Botão Salvar nova senha -->
+    <div style="margin-top: 24px;">
+      <%= f.submit "Salvar nova senha",
+            style:"
+              width: 100%;
+              background:#2563eb;
+              color:white;
+              padding:12px;
+              border-radius:10px;
+              font-size:16px;
+              font-weight:600;
+              cursor:pointer;
+              border:none;
+            " %>
+    </div>
+
+  <% end %>
+
+  <!-- Links -->
+  <div style="margin-top: 20px; text-align:center; font-size:14px;">
+    <%= link_to "Voltar ao login", new_session_path(resource_name),
+          style: "color:#2563eb; font-weight:600;" %>
+  </div>
+
+</div>

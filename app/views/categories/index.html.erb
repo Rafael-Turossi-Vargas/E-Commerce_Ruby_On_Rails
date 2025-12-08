@@ -1,20 +1,83 @@
-<h1>Categorias</h1>
+<h1 style="font-size: 30px; margin-bottom: 20px;">Categorias</h1>
 
-<div style="margin-bottom:20px;">
-  <%= link_to "Nova Categoria", new_category_path, style:"padding:10px 16px; background:#111827; color:white; border-radius:8px; text-decoration:none;" %>
+<div style="margin-bottom: 16px;">
+  <%= link_to "Nova Categoria",
+        new_category_path,
+        style: "
+          padding: 10px 16px;
+          background: #111827;
+          color: white;
+          border-radius: 10px;
+          text-decoration: none;
+          font-weight: 600;
+        " %>
 </div>
 
-<div style="display:grid; gap:20px;">
+<div style="
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+">
   <% @categories.each do |category| %>
-    <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+    <div style="
+      background: white;
+      border: 1px solid #e5e7eb;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    ">
+      
+      <h3 style="margin-top:0; margin-bottom:8px; font-size:20px;">
+        <%= category.name %>
+      </h3>
 
-      <h2><%= category.name %></h2>
-      <p><%= category.description.presence || "Sem descrição" %></p>
+      <% if category.description.present? %>
+        <p style="color:#6b7280; margin-bottom:12px;">
+          <%= truncate(category.description, length: 100) %>
+        </p>
+      <% else %>
+        <p style="color:#9ca3af; margin-bottom:12px;">Sem descrição.</p>
+      <% end %>
 
-      <div style="margin-top:10px; display:flex; gap:15px;">
-        <%= link_to "Ver", category, style:"color:#2563eb;" %>
-        <%= link_to "Editar", edit_category_path(category) %>
-        <%= link_to "Excluir", category, method: :delete, data:{confirm:"Tem certeza?"}, style:"color:#b91c1c;" %>
+      <!-- Ações -->
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        
+        <%= link_to "Ver",
+              category_path(category),
+              style:"
+                padding:6px 12px;
+                background:#2563eb;
+                color:white;
+                border-radius:8px;
+                text-decoration:none;
+                font-size:14px;
+              " %>
+
+        <%= link_to "Editar",
+              edit_category_path(category),
+              style:"
+                padding:6px 12px;
+                background:#f59e0b;
+                color:white;
+                border-radius:8px;
+                text-decoration:none;
+                font-size:14px;
+              " %>
+
+        <%= button_to "Excluir",
+              category,
+              method: :delete,
+              data: { confirm: "Tem certeza que deseja excluir esta categoria?" },
+              style:"
+                padding:6px 12px;
+                background:#dc2626;
+                color:white;
+                border-radius:8px;
+                font-size:14px;
+                border:none;
+                cursor:pointer;
+              " %>
+
       </div>
 
     </div>

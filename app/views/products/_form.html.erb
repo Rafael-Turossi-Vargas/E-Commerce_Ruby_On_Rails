@@ -1,37 +1,95 @@
-<%= form_with(model: product) do |form| %>
-  <% if product.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
+<div style="
+  max-width: 700px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+">
 
-      <ul>
-        <% product.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+  <%= form_with(model: product, local: true) do |f| %>
+
+    <% if product.errors.any? %>
+      <div style="
+        background:#fee2e2; padding:15px; border-radius:12px;
+        margin-bottom:20px; color:#b91c1c; font-size:14px;">
+        <strong><%= pluralize(product.errors.count, "erro") %> impediram o produto de ser salvo:</strong>
+        <ul>
+          <% product.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Nome -->
+    <div style="margin-bottom:20px;">
+      <%= f.label :name, "Nome do Produto", style:"font-weight:600;" %>
+      <%= f.text_field :name, style:"
+        width:100%; padding:12px;
+        border:1px solid #d1d5db; border-radius:10px;
+        font-size:15px;
+      " %>
     </div>
+
+    <!-- Descrição -->
+    <div style="margin-bottom:20px;">
+      <%= f.label :description, "Descrição", style:"font-weight:600;" %>
+      <%= f.text_area :description, rows:3, style:"
+        width:100%; padding:12px;
+        border:1px solid #d1d5db;
+        border-radius:10px;
+        font-size:15px;
+      " %>
+    </div>
+
+    <!-- Preço -->
+    <div style="margin-bottom:20px;">
+      <%= f.label :price_cents, "Preço (em reais)", style:"font-weight:600;" %>
+      <%= f.number_field :price_cents,
+            step: 0.01,
+            value: (product.price_cents.to_f / 100),
+            style:"
+              width:100%; padding:12px;
+              border:1px solid #d1d5db; border-radius:10px;
+              font-size:15px;
+            " %>
+    </div>
+
+    <!-- Categoria -->
+    <div style="margin-bottom:20px;">
+      <%= f.label :category_id, "Categoria", style:"font-weight:600;" %>
+      <%= f.collection_select :category_id,
+            Category.all, :id, :name,
+            {},
+            style:"
+              width:100%; padding:12px;
+              border:1px solid #d1d5db; border-radius:10px;
+              font-size:15px;
+            "
+      %>
+    </div>
+
+    <hr style="margin:24px 0; border:none; border-top:1px solid #e5e7eb;">
+
+    <!-- Botões -->
+    <div style="display:flex; gap:12px;">
+
+      <%= link_to "Cancelar",
+            products_path,
+            style:"
+              padding:12px 20px; background:#e5e7eb;
+              color:#111827; border-radius:10px;
+              text-decoration:none; font-weight:600;
+            " %>
+
+      <%= f.submit "Salvar Produto", style:"
+        padding:12px 20px; background:#111827;
+        color:white; border:none; border-radius:10px;
+        font-size:16px; cursor:pointer; font-weight:600;
+      " %>
+
+    </div>
+
   <% end %>
-
-  <div>
-    <%= form.label :name, "Nome", style: "display: block" %>
-    <%= form.text_field :name %>
-  </div>
-
-  <div>
-    <%= form.label :description, "Descrição", style: "display: block" %>
-    <%= form.text_field :description %>
-  </div>
-
-  <div>
-    <%= form.label :price_real, "Preço (R$)", style: "display: block" %>
-    <%= form.number_field :price_real, step: 0.01, value: product.price %>
-  </div>
-
-  <div>
-    <%= form.label :category_id, "Categoria", style: "display: block" %>
-    <%= form.number_field :category_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>

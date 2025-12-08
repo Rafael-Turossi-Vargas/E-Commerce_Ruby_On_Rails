@@ -1,41 +1,62 @@
-<%= form_with(model: order, local: true) do |f| %>
-  <% if order.errors.any? %>
-    <div class="errors">
-      <h2><%= pluralize(order.errors.count, "erro") %> impediram o pedido de ser salvo:</h2>
-      <ul>
-        <% order.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<div style="
+  max-width:800px; margin:0 auto; background:white;
+  padding:30px; border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+">
+
+  <%= form_with(model: order, local: true) do |f| %>
+
+    <h2 style="font-size:22px; margin-bottom:15px;">Informações do Pedido</h2>
+
+    <!-- Cliente -->
+    <div style="margin-bottom:20px;">
+      <%= f.label :customer_id, "Cliente", style:"font-weight:600;" %>
+      <%= f.collection_select :customer_id, Customer.all, :id, :name,
+            {}, 
+            style: "
+              width:100%; padding:12px; border:1px solid #d1d5db;
+              border-radius:10px; font-size:15px;
+            " %>
     </div>
+
+    <!-- Itens -->
+    <h2 style="font-size:22px; margin:25px 0 15px;">Itens do Pedido</h2>
+
+    <!-- NOVO: container com template para JS -->
+    <div id="items-container"
+         data-template="<%= j(
+           render(
+             'order_item_fields',
+             f: f.fields_for(:order_items, OrderItem.new, child_index: 'NEW_RECORD')
+           )
+         ) %>">
+
+      <!-- itens já existentes -->
+      <%= f.fields_for :order_items do |item_form| %>
+        <%= render "order_item_fields", f: item_form %>
+      <% end %>
+    </div>
+
+    <!-- Botão adicionar item -->
+    <button type="button" id="add-item-btn" style="
+      padding:10px 16px; background:#2563eb; color:white;
+      border:none; border-radius:10px; cursor:pointer;
+      font-size:15px; margin-top:10px;
+    ">
+      Adicionar Item
+    </button>
+
+    <hr style="margin:25px 0; border-top:1px solid #e5e7eb;">
+
+    <!-- Botão salvar -->
+    <%= f.submit "Salvar Pedido",
+          style:"
+            width:100%; padding:14px; background:#111827; color:white;
+            border:none; border-radius:12px; font-size:16px;
+            cursor:pointer; font-weight:600;
+          " %>
+
   <% end %>
+</div>
 
-  <div>
-    <%= f.label :customer_id, "Cliente" %>
-    <%= f.collection_select :customer_id, Customer.all, :id, :name %>
-  </div>
-
-  <div>
-    <%= f.label :status %>
-    <%= f.text_field :status %>
-  </div>
-
-  <h3>Itens do Pedido</h3>
-
-  <div id="items">
-    <%= f.fields_for :order_items do |item_form| %>
-      <%= render "order_item_fields", f: item_form %>
-    <% end %>
-  </div>
-
-  <div>
-    <button type="button" id="add-item">Adicionar Item</button>
-  </div>
-
-  <br>
-
-  <%= f.submit "Salvar Pedido" %>
-
-<% end %>
-
-<%= javascript_include_tag "orders" %>
+<%= javascript_include_tag "order_items" %>

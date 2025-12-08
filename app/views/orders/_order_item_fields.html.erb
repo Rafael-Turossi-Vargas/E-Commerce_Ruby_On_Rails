@@ -1,19 +1,48 @@
-<div class="order-item">
-  <%= f.label :product_id, "Produto" %>
-  <%= f.collection_select :product_id, Product.all, :id, :name %>
+<div class="order-item" style="
+  padding:15px; margin-bottom:15px;
+  border:1px solid #e5e7eb; border-radius:10px;
+  background:white;
+">
 
-  <%= f.label :quantity, "Qtd" %>
-  <%= f.number_field :quantity, min: 1 %>
+  <div style="margin-bottom:12px;">
+    <%= f.label :product_id, "Produto", style:"font-weight:600;" %><br>
+    <%= f.collection_select :product_id, Product.all, :id, :name,
+          {}, 
+          style: "
+            width:100%; padding:10px; border:1px solid #d1d5db;
+            border-radius:8px; font-size:15px;
+          " %>
+  </div>
 
-  <%= f.label :unit_price_cents, "Preço Unitário (centavos)" %>
-  <%= f.number_field :unit_price_cents, min: 1 %>
+  <div style="margin-bottom:12px;">
+    <%= f.label :quantity, "Quantidade", style:"font-weight:600;" %><br>
+    <%= f.number_field :quantity,
+          value: f.object.quantity || 1,
+          min: 1,
+          style: "
+            width:100%; padding:10px; border:1px solid #d1d5db;
+            border-radius:8px; font-size:15px;
+          " %>
+  </div>
 
-  <% if f.object.persisted? %>
-    <%= f.check_box :_destroy %>
-    <%= f.label :_destroy, "Remover" %>
-  <% else %>
-    <button type="button" class="remove-item">Remover</button>
-  <% end %>
+  <div style="margin-bottom:12px;">
+    <%= f.label :unit_price_cents, "Preço unitário (R$)", style:"font-weight:600;" %><br>
+    <%= f.number_field :unit_price_cents,
+          value: f.object.unit_price_cents || 0,
+          step: 100,
+          min: 0,
+          style: "
+            width:100%; padding:10px; border:1px solid #d1d5db;
+            border-radius:8px; font-size:15px;
+          " %>
+  </div>
 
-  <hr>
+  <button type="button" class="remove-item" style="
+    background:#ef4444; color:white; border:none;
+    padding:8px 12px; border-radius:8px; cursor:pointer;
+    font-size:14px;
+  ">
+    Remover Item
+  </button>
+
 </div>

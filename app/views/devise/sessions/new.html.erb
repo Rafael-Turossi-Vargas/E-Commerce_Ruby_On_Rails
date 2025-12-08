@@ -1,92 +1,82 @@
+<% content_for :title, "Login" %>
+
 <div style="
-  max-width: 450px;
+  max-width: 420px;
   margin: 60px auto;
   background: white;
-  padding: 35px;
+  padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  font-family: system-ui, sans-serif;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 ">
 
-  <% if notice.present? %>
-    <div style="
-      background: #d1fae5;
-      padding: 12px;
-      margin-bottom: 20px;
-      color: #065f46;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 500;
-    ">
-      <%= notice %>
-    </div>
-  <% end %>
-
-  <% if alert.present? %>
-    <div style="
-      background: #fee2e2;
-      padding: 12px;
-      margin-bottom: 20px;
-      color: #b91c1c;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 500;
-    ">
-      <%= alert %>
-    </div>
-  <% end %>
-
-  <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 25px; text-align: center; color: #111827;">
-    Entrar na sua conta
+  <h2 style="text-align:center; font-size:28px; margin-bottom:20px; font-weight:700;">
+    Entrar no sistema
   </h2>
 
-  <%= form_with scope: :customer, url: customer_session_path, local: true do |f| %>
+  <%= form_with(model: resource, url: session_path(resource_name), local: true) do |f| %>
 
-    <div style="margin-bottom: 15px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">Email</label>
-      <%= f.email_field :email, autofocus: true, required: true,
-            style: 'width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db;' %>
-    </div>
-
-    <div style="margin-bottom: 15px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">Senha</label>
-      <%= f.password_field :password, required: true,
-            style: 'width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db;' %>
-    </div>
-
-    <div style="margin-bottom: 15px;">
-      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-        <%= f.check_box :remember_me %>
-        Lembrar-me
-      </label>
-    </div>
-
-    <div>
-      <%= f.submit "Entrar",
-            style: '
+    <!-- Campo Email -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :email, "Email", style: "font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.email_field :email,
+            autofocus: true,
+            required: true,
+            style: "
               width: 100%;
               padding: 12px;
-              background: #2563eb;
-              border: none;
-              color: white;
-              border-radius: 8px;
-              font-size: 16px;
-              font-weight: 600;
-              cursor: pointer;
-              margin-bottom: 15px;
-            ' %>
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
+    </div>
+
+    <!-- Campo Senha -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :password, "Senha", style: "font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.password_field :password,
+            required: true,
+            style: "
+              width: 100%;
+              padding: 12px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
+              font-size: 15px;
+            " %>
+    </div>
+
+    <!-- Lembrar-me -->
+    <% if devise_mapping.rememberable? %>
+      <div style="margin-bottom: 14px;">
+        <label style="display:flex; align-items:center; gap:8px;">
+          <%= f.check_box :remember_me %>
+          <span>Lembrar-me</span>
+        </label>
+      </div>
+    <% end %>
+
+    <!-- Botão Entrar -->
+    <div style="margin-top: 20px;">
+      <%= f.submit "Entrar",
+            style: "
+              width: 100%;
+              background:#111827;
+              color:white;
+              padding:12px;
+              border-radius:10px;
+              font-size:16px;
+              font-weight:600;
+              cursor:pointer;
+              border:none;
+            " %>
     </div>
 
   <% end %>
 
-  <div style="text-align: center; margin-top: 10px;">
-    <%= link_to "Criar nova conta", new_customer_registration_path,
-          style: 'color: #2563eb; text-decoration: none; font-weight: 500;' %>
-  </div>
-
-  <div style="text-align: center; margin-top: 5px;">
-    <%= link_to "Esqueceu sua senha?", new_customer_password_path,
-          style: 'color: #6b7280; text-decoration: none; font-size: 14px;' %>
+  <!-- Links úteis -->
+  <div style="margin-top:20px; text-align:center; font-size:14px;">
+    <%= link_to "Criar conta", new_registration_path(resource_name), style:"color:#2563eb; font-weight:600;" %>
+    <br>
+    <%= link_to "Esqueci minha senha", new_password_path(resource_name), style:"color:#2563eb;" %>
   </div>
 
 </div>

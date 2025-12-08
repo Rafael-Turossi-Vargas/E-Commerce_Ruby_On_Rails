@@ -1,43 +1,117 @@
-<h1>Pedido #<%= @order.id %></h1>
+<div style="
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+">
 
-<p><strong>Data:</strong> <%= @order.created_at.strftime("%d/%m/%Y %H:%M") %></p>
-<p><strong>Total:</strong> <%= @order.total_real %></p>
+  <h1 style="font-size: 30px; margin-bottom: 20px; color:#111827;">
+    Pedido #<%= @order.id %>
+  </h1>
 
-<hr>
+  <!-- Cliente -->
+  <div style="margin-bottom: 25px;">
+    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Cliente</h3>
+    <p style="font-size: 16px; color:#374151;">
+      <%= @order.customer&.name || "Cliente removido" %>
+    </p>
+  </div>
 
-<h2>Itens do Pedido</h2>
+  <!-- Status -->
+  <div style="margin-bottom: 25px;">
+    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Status</h3>
 
-<table style="width:100%; border-collapse:collapse;">
-  <thead>
-    <tr style="background:#e5e7eb;">
-      <th style="padding:10px;">Produto</th>
-      <th style="padding:10px;">Qtd</th>
-      <th style="padding:10px;">Preço Unitário</th>
-      <th style="padding:10px;">Subtotal</th>
-      <th style="padding:10px;">Ações</th>
-    </tr>
-  </thead>
+    <span style="
+      padding:6px 12px;
+      background:#e0f2fe;
+      color:#0369a1;
+      border-radius:8px;
+      font-size:14px;
+      font-weight:600;
+    ">
+      <%= @order.status.presence || "Pendente" %>
+    </span>
+  </div>
 
-  <tbody>
-    <% @order.order_items.each do |item| %>
-      <tr style="border-bottom:1px solid #ddd;">
-        <td style="padding:10px;"><%= item.product.name %></td>
-        <td style="padding:10px;"><%= item.quantity %></td>
-        <td style="padding:10px;"><%= number_to_currency(item.unit_price_cents / 100.0, unit: "R$ ") %></td>
-        <td style="padding:10px;"><%= item.subtotal_real %></td>
-        <td style="padding:10px;">
-          <%= link_to "Editar", edit_order_item_path(item) %> |
-          <%= link_to "Remover", item, method: :delete, data: { confirm: "Tem certeza?" } %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+  <!-- Itens -->
+  <div style="margin-top: 30px;">
+    <h2 style="font-size: 22px; margin-bottom: 16px;">Itens do Pedido</h2>
 
-<div style="margin-top:20px;">
-  <%= link_to "Adicionar Item", new_order_item_path(order_id: @order.id), style:"padding:8px 12px; background:#111827; color:white; border-radius:8px;" %>
-</div>
+    <table style="width:100%; border-collapse: collapse;">
+      <thead style="background:#f3f4f6;">
+        <tr>
+          <th style="padding:12px; text-align:left;">Produto</th>
+          <th style="padding:12px; text-align:center;">Qtd</th>
+          <th style="padding:12px; text-align:right;">Preço Unit.</th>
+          <th style="padding:12px; text-align:right;">Subtotal</th>
+        </tr>
+      </thead>
 
-<div style="margin-top:20px;">
-  <%= link_to "Voltar", orders_path %>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr style="border-bottom:1px solid #e5e7eb;">
+            <td style="padding:12px;">
+              <%= item.product&.name || "Produto removido" %>
+            </td>
+
+            <td style="padding:12px; text-align:center;">
+              <%= item.quantity %>
+            </td>
+
+            <td style="padding:12px; text-align:right;">
+              <%= number_to_currency(item.unit_price_cents / 100.0, unit: "R$ ") %>
+            </td>
+
+            <td style="padding:12px; text-align:right; font-weight:600;">
+              <%= number_to_currency(item.subtotal, unit: "R$ ") %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <!-- Total -->
+    <div style="text-align:right; margin-top:20px; font-size:20px; font-weight:700; color:#111827;">
+      Total: <%= number_to_currency(@order.total, unit: "R$ ") %>
+    </div>
+  </div>
+
+  <!-- Botões -->
+  <div style="margin-top:32px; display:flex; gap:12px;">
+    <%= link_to "Voltar",
+          orders_path,
+          style:"
+            padding:10px 16px;
+            background:#e5e7eb;
+            color:#111827;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+
+    <%= link_to "Editar Pedido",
+          edit_order_path(@order),
+          style:"
+            padding:10px 16px;
+            background:#2563eb;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+
+    <%= link_to "Excluir",
+          @order,
+          data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" },
+          style:"
+            padding:10px 16px;
+            background:#dc2626;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+  </div>
 </div>

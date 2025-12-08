@@ -1,27 +1,91 @@
-<h1>Meus Pedidos</h1>
+<h1 style="font-size: 28px; margin-bottom: 20px; color:#111827;">Pedidos</h1>
 
 <div style="margin-bottom: 16px;">
-  <%= link_to "Criar novo pedido", new_order_path, style: "padding:8px 12px; background:#111827; color:white; border-radius:8px; text-decoration:none;" %>
+  <%= link_to "Novo Pedido",
+        new_order_path,
+        style:"
+          padding:10px 16px;
+          background:#2563eb;
+          color:white;
+          border-radius:10px;
+          font-size:14px;
+          text-decoration:none;
+          font-weight:600;
+        " %>
 </div>
 
-<table style="width:100%; border-collapse:collapse; margin-top:20px;">
-  <thead>
-    <tr style="background:#e5e7eb;">
-      <th style="padding:10px;">ID</th>
-      <th style="padding:10px;">Data</th>
-      <th style="padding:10px;">Total</th>
-      <th style="padding:10px;">Ações</th>
+<table style="
+    width:100%;
+    border-collapse: collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+">
+  <thead style="background:#f3f4f6;">
+    <tr>
+      <th style="padding:14px; text-align:left; font-size:14px; color:#374151;">ID</th>
+      <th style="padding:14px; text-align:left; font-size:14px; color:#374151;">Cliente</th>
+      <th style="padding:14px; text-align:left; font-size:14px; color:#374151;">Total</th>
+      <th style="padding:14px; text-align:left; font-size:14px; color:#374151;">Status</th>
+      <th style="padding:14px; text-align:left; font-size:14px; color:#374151;">Ações</th>
     </tr>
   </thead>
 
   <tbody>
     <% @orders.each do |order| %>
-      <tr style="border-bottom:1px solid #ddd;">
-        <td style="padding:10px;"><%= order.id %></td>
-        <td style="padding:10px;"><%= order.created_at.strftime("%d/%m/%Y %H:%M") %></td>
-        <td style="padding:10px;"><%= order.total_real %></td>
-        <td style="padding:10px;">
-          <%= link_to "Ver detalhes", order %>
+      <tr style="border-bottom:1px solid #e5e7eb;">
+        <td style="padding:12px; font-size:15px; color:#111827;"><%= order.id %></td>
+
+        <td style="padding:12px; font-size:15px;">
+          <%= order.customer&.name || "Cliente removido" %>
+        </td>
+
+        <td style="padding:12px; font-size:15px; font-weight:600;">
+          <%= number_to_currency(order.total, unit: "R$ ", separator: ",", delimiter: ".") %>
+        </td>
+
+        <td style="padding:12px;">
+          <span style="
+            background:#e0f2fe;
+            color:#0369a1;
+            padding:4px 8px;
+            border-radius:8px;
+            font-size:13px;
+            font-weight:600;
+          ">
+            <%= order.status.presence || "Pendente" %>
+          </span>
+        </td>
+
+        <td style="padding:12px; display:flex; gap:10px;">
+          <%= link_to "Ver",
+                order,
+                style:"
+                  color:#2563eb;
+                  text-decoration:none;
+                  font-size:14px;
+                  font-weight:600;
+                " %>
+
+          <%= link_to "Editar",
+                edit_order_path(order),
+                style:"
+                  color:#d97706;
+                  text-decoration:none;
+                  font-size:14px;
+                  font-weight:600;
+                " %>
+
+          <%= link_to "Excluir",
+                order,
+                data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" },
+                style:"
+                  color:#dc2626;
+                  text-decoration:none;
+                  font-size:14px;
+                  font-weight:600;
+                " %>
         </td>
       </tr>
     <% end %>

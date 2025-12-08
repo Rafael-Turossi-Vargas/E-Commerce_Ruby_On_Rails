@@ -1,78 +1,71 @@
+<% content_for :title, "Recuperar senha" %>
+
 <div style="
-  max-width: 500px;
+  max-width: 480px;
   margin: 60px auto;
   background: white;
-  padding: 35px;
+  padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  font-family: system-ui, sans-serif;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 ">
 
-  <% if notice.present? %>
-    <div style="
-      background: #d1fae5;
-      padding: 12px;
-      margin-bottom: 20px;
-      color: #065f46;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 500;
-    ">
-      <%= notice %>
-    </div>
-  <% end %>
-
-  <% if alert.present? %>
-    <div style="
-      background: #fee2e2;
-      padding: 12px;
-      margin-bottom: 20px;
-      color: #b91c1c;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 500;
-    ">
-      <%= alert %>
-    </div>
-  <% end %>
-
-  <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 10px; color: #111827;">
-    Esqueceu sua senha?
+  <h2 style="
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:700;
+  ">
+    Recuperar senha
   </h2>
 
-  <p style="color: #6b7280; margin-bottom: 25px;">
-    Informe seu e-mail e enviaremos um link para redefinição de senha.
+  <p style="
+    font-size: 15px;
+    text-align:center;
+    color:#6b7280;
+    margin-bottom: 20px;
+  ">
+    Informe seu email e enviaremos um link para redefinir sua senha.
   </p>
 
-  <%= form_with scope: :customer, url: customer_password_path, local: true do |f| %>
-    <div style="margin-bottom: 16px;">
-      <label style="display: block; margin-bottom: 6px; font-weight: 500;">E-mail</label>
-      <%= f.email_field :email, autofocus: true, required: true,
-            style: 'width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db;' %>
-    </div>
+  <%= form_with(model: resource, url: password_path(resource_name), local: true) do |f| %>
 
-    <div>
-      <%= f.submit "Enviar instruções para redefinir senha",
-            style: '
+    <!-- Email -->
+    <div style="margin-bottom: 18px;">
+      <%= f.label :email, "Email", style:"font-weight:600; display:block; margin-bottom:6px;" %>
+      <%= f.email_field :email,
+            autofocus: true,
+            required: true,
+            style:"
               width: 100%;
               padding: 12px;
-              background: #2563eb;
-              border: none;
-              color: white;
-              border-radius: 8px;
+              border-radius: 10px;
+              border: 1px solid #d1d5db;
               font-size: 15px;
-              font-weight: 600;
-              cursor: pointer;
-              margin-top: 5px;
-            ' %>
+            " %>
     </div>
+
+    <!-- Botão Enviar -->
+    <div style="margin-top: 20px;">
+      <%= f.submit "Enviar link de recuperação",
+            style:"
+              width: 100%;
+              background:#2563eb;
+              color:white;
+              padding:12px;
+              border-radius:10px;
+              font-size:16px;
+              font-weight:600;
+              cursor:pointer;
+              border:none;
+            " %>
+    </div>
+
   <% end %>
 
-  <div style="text-align: center; margin-top: 20px;">
-    <%= link_to "Voltar para login", new_customer_session_path,
-          style: 'color: #2563eb; text-decoration: none; font-weight: 500; margin-right: 10px;' %>
-    |
-    <%= link_to "Criar nova conta", new_customer_registration_path,
-          style: 'color: #6b7280; text-decoration: none; margin-left: 10px;' %>
+  <!-- Links -->
+  <div style="margin-top: 20px; text-align:center; font-size:14px;">
+    <%= link_to "Voltar ao login", new_session_path(resource_name),
+          style: "color:#2563eb; font-weight:600;" %>
   </div>
+
 </div>

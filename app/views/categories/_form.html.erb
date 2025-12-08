@@ -1,15 +1,52 @@
-<%= form_with(model: category) do |form| %>
+<!-- app/views/categories/_form.html.erb -->
 
-  <div style="margin-bottom:16px;">
-    <%= form.label :name, "Nome", style:"font-weight:bold;" %>
-    <%= form.text_field :name, style:"width:100%; padding:8px; border-radius:8px; border:1px solid #ccc;" %>
-  </div>
+<div style="
+  max-width:700px; margin:0 auto; background:white;
+  padding:30px; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.06);
+">
 
-  <div style="margin-bottom:16px;">
-    <%= form.label :description, "Descrição", style:"font-weight:bold;" %>
-    <%= form.text_area :description, rows: 4, style:"width:100%; padding:8px; border-radius:8px; border:1px solid:#ccc;" %>
-  </div>
+  <% if category.errors.any? %>
+    <div style="
+      background:#fee2e2; padding:15px; border-radius:10px;
+      color:#b91c1c; margin-bottom:20px;
+    ">
+      <strong>Erros:</strong>
+      <ul>
+        <% category.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-  <%= form.submit "Salvar", style:"padding:10px 14px; background:#111827; color:white; border-radius:8px; border:none; cursor:pointer;" %>
+  <%= form_with(model: category, local: true) do |f| %>
 
-<% end %>
+    <div style="margin-bottom:20px;">
+      <%= f.label :name, "Nome da Categoria", style:"font-weight:600; margin-bottom:6px; display:block;" %>
+      <%= f.text_field :name,
+            style:"
+              width:100%; padding:12px; border:1px solid #d1d5db;
+              border-radius:10px; font-size:15px;
+            " %>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <%= f.label :description, "Descrição", style:"font-weight:600; margin-bottom:6px; display:block;" %>
+      <%= f.text_area :description,
+            rows: 3,
+            style:"
+              width:100%; padding:12px; border:1px solid #d1d5db;
+              border-radius:10px; font-size:15px;
+            " %>
+    </div>
+
+    <%= f.submit "Salvar Categoria",
+          style:"
+            width:100%; padding:14px; background:#2563eb; color:white;
+            border:none; border-radius:12px; cursor:pointer;
+            font-size:16px; font-weight:600;
+            box-shadow:0 2px 6px rgba(0,0,0,0.15);
+          " %>
+
+  <% end %>
+</div>

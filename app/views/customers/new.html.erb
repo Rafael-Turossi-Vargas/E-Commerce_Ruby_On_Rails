@@ -1,11 +1,7 @@
-<% content_for :title, "New customer" %>
+<% content_for :title, "Novo Cliente" %>
 
-<h1>New customer</h1>
+<h1 style="font-size:32px; font-weight:700; margin-bottom:20px;">
+  Novo Cliente
+</h1>
 
 <%= render "form", customer: @customer %>
-
-<br>
-
-<div>
-  <%= link_to "Back to customers", customers_path %>
-</div>

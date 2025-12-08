@@ -1,5 +1,14 @@
-<h1>Nova Categoria</h1>
+<h1 style="text-align:center; font-size:28px; margin-bottom:25px;">
+  Nova Categoria
+</h1>
 
 <%= render "form", category: @category %>
 
-<%= link_to "Voltar", categories_path, style:"display:block; margin-top:20px;" %>
+<div style="text-align:center; margin-top:20px;">
+  <%= link_to "Voltar",
+        categories_path,
+        style:"
+          padding:10px 16px; background:#111827; color:white;
+          border-radius:10px; text-decoration:none;
+        " %>
+</div>

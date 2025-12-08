@@ -1,10 +1,119 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Detalhes do Cliente" %>
 
-<%= render @customer %>
+<div style="
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+">
 
-<div>
-  <%= link_to "Edit this customer", edit_customer_path(@customer) %> |
-  <%= link_to "Back to customers", customers_path %>
+  <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 25px;">
+    Cliente: <%= @customer.name %>
+  </h1>
 
-  <%= button_to "Destroy this customer", @customer, method: :delete %>
+  <div style="font-size: 17px; line-height: 1.7; margin-bottom: 30px;">
+
+    <p>
+      <strong>Email:</strong>
+      <span style="color:#374151;"><%= @customer.email %></span>
+    </p>
+
+    <p>
+      <strong>Telefone:</strong>
+      <span style="color:#374151;"><%= @customer.phone.presence || "Não informado" %></span>
+    </p>
+
+    <p>
+      <strong>Total de Pedidos:</strong>
+      <span style="color:#2563eb; font-weight:600;"><%= @customer.orders.count %></span>
+    </p>
+
+  </div>
+
+  <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 12px;">
+    Pedidos do Cliente
+  </h2>
+
+  <% if @customer.orders.any? %>
+    <table style="
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    ">
+      <thead style="background: #f3f4f6;">
+        <tr>
+          <th style="padding: 14px; text-align: left;">ID</th>
+          <th style="padding: 14px; text-align: left;">Criado em</th>
+          <th style="padding: 14px; text-align: left;">Total</th>
+          <th style="padding: 14px; text-align: left;">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @customer.orders.each do |order| %>
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 12px;"><%= order.id %></td>
+            <td style="padding: 12px;"><%= order.created_at.strftime("%d/%m/%Y") %></td>
+            <td style="padding: 12px; font-weight:600;">R$ <%= number_with_precision(order.total, precision: 2) %></td>
+            <td style="padding: 12px;">
+              <%= link_to "Ver",
+                    order_path(order),
+                    style: "color:#2563eb; font-weight:600; text-decoration:none;" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+  <% else %>
+    <p style="background:#fef3c7; padding:12px; border-radius:8px; color:#92400e;">
+      Este cliente ainda não possui pedidos.
+    </p>
+  <% end %>
+
+  <div style="margin-top: 30px; display:flex; gap:14px;">
+    
+    <%= link_to "Editar Cliente",
+          edit_customer_path(@customer),
+          style: "
+            padding:10px 16px;
+            background:#2563eb;
+            color:white;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+
+    <%= button_to "Excluir Cliente",
+          customer_path(@customer),
+          method: :delete,
+          data: { confirm: "Tem certeza que deseja excluir este cliente?" },
+          style: "
+            padding:10px 16px;
+            background:#dc2626;
+            color:white;
+            border-radius:8px;
+            text-decoration:none;
+            border:none;
+            cursor:pointer;
+            font-weight:600;
+          " %>
+
+    <%= link_to "Voltar",
+          customers_path,
+          style: "
+            padding:10px 16px;
+            background:#6b7280;
+            color:white;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:600;
+          " %>
+  </div>
+
 </div>
