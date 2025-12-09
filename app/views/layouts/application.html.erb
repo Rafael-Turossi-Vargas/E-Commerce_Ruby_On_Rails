@@ -7,28 +7,42 @@
 
     <%= stylesheet_link_tag "application", media: "all" %>
     <%= javascript_include_tag "application" %>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
 
-  <!-- ---------------------------------------------- -->
-  <!--  BODY COM CLASSE DE TEMA                       -->
-  <!-- ---------------------------------------------- -->
   <body class="light">
-  <canvas id="particles"></canvas>
+
+    <!-- Partículas -->
+    <canvas id="particles"></canvas>
 
     <!-- =======================================================
-         CABEÇALHO FIXO / COM BOTÃO DE TEMA
+            HEADER FIXO
     ======================================================= -->
-    <header style="background:#0a0f1f; padding:20px; display:flex; align-items:center; justify-content:space-between;">
+    <header style="
+      background:#0a0f1f;
+      padding:16px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1000;
+      height:70px;
+      ">
+      
+      <!-- LOGO -->
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-size:26px; color:white;">⚡</span>
         <h2 style="color:white; margin:0;">E-commerce Pro</h2>
       </div>
 
+      <!-- NAV -->
       <nav style="display:flex; align-items:center; gap:25px;">
+
         <%= link_to "Produtos", products_path, style:"color:white;" %>
         <%= link_to "Categorias", categories_path, style:"color:white;" %>
         <%= link_to "Pedidos", orders_path, style:"color:white;" %>
@@ -37,34 +51,42 @@
           <%= link_to "Admin", admin_path, style:"color:white;" %>
         <% end %>
 
-        <%= link_to "Sair", destroy_customer_session_path, data:{ turbo_method: :delete }, style:"color:#ff4d4d;" %>
+        <!-- LOGOUT 100% FUNCIONAL -->
+        <%= button_to "Sair",
+            destroy_customer_session_path,
+            method: :delete,
+            form: { style: "display:inline;" },
+            class: "logout-btn",
+            style: "background:none; border:none; color:#ff7777; font-weight:600; cursor:pointer;" %>
 
-        <!-- BOTÃO DE TEMA -->
+        <!-- BOTÃO DO TEMA -->
         <button onclick="toggleTheme()" 
                 class="theme-toggle"
-                style="border:none; background:rgba(255,255,255,0.15); padding:10px 14px; border-radius:10px; cursor:pointer;">
+                style="border:none; background:rgba(255,255,255,0.15);
+                       padding:10px 14px; border-radius:12px; cursor:pointer;">
           <span id="themeIcon" style="font-size:20px; color:white;">🌙</span>
         </button>
       </nav>
+
     </header>
 
-    <!-- Espaço abaixo do cabeçalho -->
-    <div style="height:35px;"></div>
+    <!-- Espaço para não cobrir conteúdo -->
+    <div style="height:80px;"></div>
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- CONTEÚDO -->
     <main>
       <%= yield %>
     </main>
 
     <!-- =======================================================
-         SCRIPT DO TEMA GLOBAL
+            SCRIPT DO TEMA
     ======================================================= -->
     <script>
-      // Carrega tema salvo ao iniciar
       document.addEventListener("DOMContentLoaded", () => {
         const saved = localStorage.getItem("theme") || "light";
         document.body.classList.add(saved);
-        document.getElementById("themeIcon").textContent = saved === "dark" ? "☀️" : "🌙";
+        document.getElementById("themeIcon").textContent =
+          saved === "dark" ? "☀️" : "🌙";
       });
 
       function toggleTheme() {
@@ -79,81 +101,69 @@
           localStorage.setItem("theme", "dark");
           icon.textContent = "☀️";
         }
+
+        createParticles();
       }
     </script>
 
+    <!-- =======================================================
+            PARTÍCULAS
+    ======================================================= -->
     <script>
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
 
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = 200;
-}
-resize();
-window.onresize = resize;
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = 190;
+      }
+      resize();
+      window.onresize = resize;
 
-let particles = [];
-const maxParticles = 60;
+      let particles = [];
+      const maxParticles = 70;
 
-function createParticles() {
-  particles = [];
-  for (let i = 0; i < maxParticles; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      size: Math.random() * 3 + 1,
-      speedX: (Math.random() - 0.5) * 0.4,
-      speedY: (Math.random() - 0.5) * 0.4,
-    });
-  }
-}
-createParticles();
+      function createParticles() {
+        particles = [];
+        for (let i = 0; i < maxParticles; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3 + 1,
+            speedX: (Math.random() - 0.5) * 0.4,
+            speedY: (Math.random() - 0.5) * 0.4,
+          });
+        }
+      }
+      createParticles();
 
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  particles.forEach((p) => {
-    ctx.beginPath();
+        particles.forEach((p) => {
+          ctx.beginPath();
 
-    // Cor muda conforme tema ativo
-    let isDark = document.body.classList.contains("dark");
-    ctx.fillStyle = isDark ? "rgba(150, 180, 255, 0.7)" : "rgba(90, 90, 90, 0.35)";
+          let dark = document.body.classList.contains("dark");
+          ctx.fillStyle = dark
+            ? "rgba(150,180,255,0.75)"
+            : "rgba(100,100,100,0.35)";
 
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
 
-    p.x += p.speedX;
-    p.y += p.speedY;
+          p.x += p.speedX;
+          p.y += p.speedY;
 
-    if (p.x < 0) p.x = canvas.width;
-    if (p.x > canvas.width) p.x = 0;
-    if (p.y < 0) p.y = canvas.height;
-    if (p.y > canvas.height) p.y = 0;
-  });
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+        });
 
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-// recriar partículas quando tema mudar
-window.toggleTheme = function() {
-  const icon = document.getElementById("themeIcon");
-
-  if (document.body.classList.contains("dark")) {
-    document.body.classList.replace("dark", "light");
-    localStorage.setItem("theme", "light");
-    icon.textContent = "🌙";
-  } else {
-    document.body.classList.replace("light", "dark");
-    localStorage.setItem("theme", "dark");
-    icon.textContent = "☀️";
-  }
-
-  createParticles();
-};
-</script>
-
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+    </script>
 
   </body>
 </html>

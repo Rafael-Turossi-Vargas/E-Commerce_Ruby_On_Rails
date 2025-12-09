@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
+  # ROTAS DO DEVISE (padrão)
   devise_for :customers
 
+  # ROOTS
   devise_scope :customer do
     authenticated :customer do
       root to: "products#index", as: :authenticated_root
@@ -11,10 +13,12 @@ Rails.application.routes.draw do
     end
   end
 
+  # ROTAS NORMAIS
   resources :products
   resources :categories
   resources :orders
 
+  # ROTAS ADMIN
   namespace :admin do
     get "/", to: "dashboard#index"
 
@@ -24,7 +28,6 @@ Rails.application.routes.draw do
       get :new_item, on: :collection
     end
 
-    # AJUSTE DAS ROTAS DE CLIENTES
     resources :customers, only: [:index, :destroy]
   end
 end
