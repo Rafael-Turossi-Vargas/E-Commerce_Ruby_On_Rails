@@ -8,162 +8,90 @@
     <%= stylesheet_link_tag "application", media: "all" %>
     <%= javascript_include_tag "application" %>
 
-    <!-- Fonte -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
 
   <body class="light">
-
     <!-- Partículas -->
     <canvas id="particles"></canvas>
 
-    <!-- =======================================================
-            HEADER FIXO
-    ======================================================= -->
-    <header style="
-      background:#0a0f1f;
-      padding:16px 28px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      position:fixed;
-      top:0; left:0; right:0;
-      z-index:1000;
-      height:70px;
-      ">
-      
-      <!-- LOGO -->
+    <!-- Header fixo -->
+    <header style="background:#ffffff; padding:18px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e6e6e6; position:fixed; top:0; left:0; right:0; z-index:1000;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:26px; color:white;">⚡</span>
-        <h2 style="color:white; margin:0;">E-commerce Pro</h2>
+        <span style="font-size:26px; color:#333;">⚡</span>
+        <h2 style="color:#333; margin:0; font-weight:600;">E-commerce Pro</h2>
       </div>
 
-      <!-- NAV -->
-      <nav style="display:flex; align-items:center; gap:25px;">
-
-        <%= link_to "Produtos", products_path, style:"color:white;" %>
-        <%= link_to "Categorias", categories_path, style:"color:white;" %>
-        <%= link_to "Pedidos", orders_path, style:"color:white;" %>
+      <nav style="display:flex; align-items:center; gap:22px; font-weight:500;">
+        <%= link_to "Produtos", products_path, style:"color:#333;" %>
+        <%= link_to "Categorias", categories_path, style:"color:#333;" %>
+        <%= link_to "Pedidos", orders_path, style:"color:#333;" %>
 
         <% if current_customer&.admin? %>
-          <%= link_to "Admin", admin_path, style:"color:white;" %>
+          <%= link_to "Admin", admin_path, style:"color:#333;" %>
         <% end %>
 
-        <!-- LOGOUT 100% FUNCIONAL -->
-        <%= button_to "Sair",
-            destroy_customer_session_path,
-            method: :delete,
-            form: { style: "display:inline;" },
-            class: "logout-btn",
-            style: "background:none; border:none; color:#ff7777; font-weight:600; cursor:pointer;" %>
-
-        <!-- BOTÃO DO TEMA -->
-        <button onclick="toggleTheme()" 
-                class="theme-toggle"
-                style="border:none; background:rgba(255,255,255,0.15);
-                       padding:10px 14px; border-radius:12px; cursor:pointer;">
-          <span id="themeIcon" style="font-size:20px; color:white;">🌙</span>
-        </button>
+        <!-- LOGOUT: usa button_to (form) para garantir método DELETE sem depender de JS -->
+        <%= button_to destroy_customer_session_path,
+                      method: :delete,
+                      form: { style: "display:inline-block; margin:0; padding:0; border:0; background:transparent;" },
+                      class: "logout-btn" do %>
+          Sair
+        <% end %>
       </nav>
-
     </header>
 
-    <!-- Espaço para não cobrir conteúdo -->
-    <div style="height:80px;"></div>
+    <!-- Espaço abaixo do header fixo -->
+    <div style="height:76px;"></div>
 
-    <!-- CONTEÚDO -->
-    <main>
+    <main style="min-height:calc(100vh - 76px);">
       <%= yield %>
     </main>
 
-    <!-- =======================================================
-            SCRIPT DO TEMA
-    ======================================================= -->
+    <!-- Partículas: script simples e suave -->
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const saved = localStorage.getItem("theme") || "light";
-        document.body.classList.add(saved);
-        document.getElementById("themeIcon").textContent =
-          saved === "dark" ? "☀️" : "🌙";
-      });
+      (function(){
+        const canvas = document.getElementById('particles');
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
 
-      function toggleTheme() {
-        const icon = document.getElementById("themeIcon");
+        function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
 
-        if (document.body.classList.contains("dark")) {
-          document.body.classList.replace("dark", "light");
-          localStorage.setItem("theme", "light");
-          icon.textContent = "🌙";
-        } else {
-          document.body.classList.replace("light", "dark");
-          localStorage.setItem("theme", "dark");
-          icon.textContent = "☀️";
-        }
+        const particles = [];
+        const count = 55;
 
-        createParticles();
-      }
-    </script>
-
-    <!-- =======================================================
-            PARTÍCULAS
-    ======================================================= -->
-    <script>
-      const canvas = document.getElementById("particles");
-      const ctx = canvas.getContext("2d");
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = 190;
-      }
-      resize();
-      window.onresize = resize;
-
-      let particles = [];
-      const maxParticles = 70;
-
-      function createParticles() {
-        particles = [];
-        for (let i = 0; i < maxParticles; i++) {
+        for(let i=0;i<count;i++){
           particles.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            size: Math.random() * 3 + 1,
-            speedX: (Math.random() - 0.5) * 0.4,
-            speedY: (Math.random() - 0.5) * 0.4,
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            r: Math.random()*1.8 + 0.4,
+            dx: (Math.random()-0.5)*0.25,
+            dy: (Math.random()-0.5)*0.25,
+            a: Math.random()*0.25 + 0.03
           });
         }
-      }
-      createParticles();
 
-      function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        function draw(){
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          for(const p of particles){
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(120,140,160,'+p.a+')';
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fill();
 
-        particles.forEach((p) => {
-          ctx.beginPath();
-
-          let dark = document.body.classList.contains("dark");
-          ctx.fillStyle = dark
-            ? "rgba(150,180,255,0.75)"
-            : "rgba(100,100,100,0.35)";
-
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-
-          p.x += p.speedX;
-          p.y += p.speedY;
-
-          if (p.x < 0) p.x = canvas.width;
-          if (p.x > canvas.width) p.x = 0;
-          if (p.y < 0) p.y = canvas.height;
-          if (p.y > canvas.height) p.y = 0;
-        });
-
-        requestAnimationFrame(animateParticles);
-      }
-      animateParticles();
+            p.x += p.dx; p.y += p.dy;
+            if(p.x < -10) p.x = canvas.width + 10;
+            if(p.x > canvas.width + 10) p.x = -10;
+            if(p.y < -10) p.y = canvas.height + 10;
+            if(p.y > canvas.height + 10) p.y = -10;
+          }
+          requestAnimationFrame(draw);
+        }
+        draw();
+      })();
     </script>
-
   </body>
 </html>

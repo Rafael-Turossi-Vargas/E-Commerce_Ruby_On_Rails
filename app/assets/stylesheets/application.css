@@ -1,402 +1,192 @@
-/* ===========================================================
-   E-commerce Pro — arquivo global de estilos (corrigido)
-   Substitua o conteúdo do seu application.css por este bloco
-   =========================================================== */
-
 /* ----------------------------------------------------------
-   FONTE GLOBAL
+   BASE GLOBAL
 ---------------------------------------------------------- */
-body, input, button, select, textarea {
-  font-family: 'Inter', sans-serif !important;
-  letter-spacing: -0.2px;
-}
 
-/* ----------------------------------------------------------
-   RESET GLOBAL
----------------------------------------------------------- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  transition: all 0.25s ease-in-out;
 }
 
-/* ===========================================================
-   Compatibilidade de classes de tema
-   Suporta: body.dark    body.dark-mode
-            body.light   body.light-mode
-   =========================================================== */
-
-/* ----------------------------------------------------------
-   TEMA CLARO (padronizado)
----------------------------------------------------------- */
-body.light,
-body.light-mode,
-body:not(.dark),
-body:not(.dark-mode) {
-  background: #ffffff;
-  color: #111827;
+body, input, button, select, textarea {
+  font-family: 'Inter', sans-serif;
+  color: #000;
 }
 
-/* Containers que ficam brancos no dark — mantê-los claros no light */
-body.light .card,
-body.light .box,
-body.light .panel,
-body.light .content-block,
-body.light div[data-block],
-body.light section[data-block],
-body.light-mode .card,
-body.light-mode .box,
-body.light-mode .panel {
-  background: #ffffff !important;
-  border: 1px solid #e6e6e6 !important;
-  color: #111827 !important;
+body {
+  background: #f5f5f5;
 }
 
 /* ----------------------------------------------------------
-   TEMA ESCURO (padronizado)
+   CARDS E CONTAINERS
 ---------------------------------------------------------- */
-body.dark,
-body.dark-mode {
-  background: #0b1220 !important;
-  color: #e6e6e6 !important;
-}
 
-/* Qualquer container padrão adquire estilo dark (exceto elementos com .never-dark) */
-body.dark .card,
-body.dark .box,
-body.dark .panel,
-body.dark .content-block,
-body.dark div[data-block],
-body.dark section[data-block],
-body.dark div:not(.never-dark),
-body.dark-mode .card,
-body.dark-mode .box,
-body.dark-mode .panel,
-body.dark-mode .content-block {
-  background: rgba(255,255,255,0.04) !important;
-  border: 1px solid rgba(255,255,255,0.08) !important;
-  color: #e6e6e6 !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-/* Evitar que navbar e partículas sejam substituídas por .card rules */
-header, nav, #particles, #particles-js {
-  background: transparent !important;
-  border: none !important;
+.card,
+.box,
+.panel,
+.content-block,
+div[data-block],
+section[data-block] {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
 }
 
 /* ----------------------------------------------------------
    LINKS
 ---------------------------------------------------------- */
+
 a {
   text-decoration: none;
   font-weight: 500;
+  color: #2563eb;
 }
 
-/* cores de link por tema (forçadas para evitar confusão) */
-body.light a,
-body.light-mode a {
-  color: #2563eb !important; /* azul */
-}
-body.dark a,
-body.dark-mode a {
-  color: #7cc7ff !important; /* azul claro para dark */
+a:hover {
+  opacity: 0.8;
 }
 
 /* ----------------------------------------------------------
-   INPUTS E PLACEHOLDERS
+   INPUTS
 ---------------------------------------------------------- */
+
 input, select, textarea {
   padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid #cfcfcf;
   outline: none;
   background: #fff;
-  color: #111;
+  color: #000;
 }
 
-/* placeholders */
-input::placeholder, textarea::placeholder {
+input::placeholder {
   color: #777;
-}
-
-/* tema escuro para inputs */
-body.dark input,
-body.dark select,
-body.dark textarea,
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-  background: rgba(255,255,255,0.06) !important;
-  border-color: rgba(255,255,255,0.12) !important;
-  color: #e6e6e6 !important;
-}
-
-body.dark input::placeholder,
-body.dark-mode input::placeholder {
-  color: #b7b7b7 !important;
 }
 
 /* ----------------------------------------------------------
    TABELAS
 ---------------------------------------------------------- */
+
 table {
   width: 100%;
   border-collapse: collapse;
+  background: white;
 }
 
 thead {
-  background: #f3f4f6;
+  background: #f1f1f1;
 }
 
 thead th {
   padding: 12px;
   text-align: left;
-  color: #111827;
 }
 
 tbody td {
   padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
-  color: #222;
-}
-
-/* dark table */
-body.dark thead,
-body.dark-mode thead {
-  background: rgba(255,255,255,0.04) !important;
-}
-
-body.dark thead th,
-body.dark-mode thead th {
-  color: #e6e6e6 !important;
-}
-
-body.dark tbody td,
-body.dark-mode tbody td {
-  color: #dcdcdc !important;
-  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  border-bottom: 1px solid #ddd;
 }
 
 /* ----------------------------------------------------------
-   BOTÕES
+   BOTÕES — PADRONIZAÇÃO GLOBAL
 ---------------------------------------------------------- */
-button, .btn {
-  border: none;
-  padding: 8px 16px;
+
+button,
+.btn {
+  padding: 10px 18px;
   border-radius: 8px;
-  font-weight: 600;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  font-weight: 600;
+  border: none;
+  transition: 0.2s ease;
+  font-size: 15px;
 }
 
-/* primary */
-.btn-primary {
+/* 🔵 BOTÃO PADRÃO (PRIMÁRIO) */
+.btn-primary,
+button.btn-primary,
+input.btn-primary,
+.btn-blue {
   background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-blue:hover {
+  background: #1e4fd1;
+}
+
+/* 🔴 BOTÃO EXCLUIR */
+.btn-danger {
+  background: #d62828;
   color: #fff;
 }
 
-/* primary dark override */
-body.dark .btn-primary,
-body.dark-mode .btn-primary {
-  background: #3b82f6 !important;
-  color: #fff !important;
+.btn-danger:hover {
+  background: #b51f20;
 }
 
-/* small accent button for theme toggle */
-.btn-toggle {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  display: inline-grid;
-  place-items: center;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
+/* ⚪ BOTÃO SECUNDÁRIO (Voltar, etc) */
+.btn-secondary {
+  background: #e5e5e5;
+  color: #000;
+}
+
+.btn-secondary:hover {
+  background: #d4d4d4;
+}
+
+/* 🔻 BOTÃO SAIR — SOMENTE ELE É VERMELHO */
+.logout-btn {
+  background: transparent;
+  color: #d62828;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  color: #b51f20;
 }
 
 /* ----------------------------------------------------------
-   HEADER / NAVBAR (fixado)
+   CARROSSEL — SETAS
 ---------------------------------------------------------- */
-header,
-.header,
-.site-header,
-nav.navbar,
-nav[role="navigation"] {
-  position: fixed !important;
+
+.carousel-arrow {
+  background: #e0e0e0;
+  color: #333;
+  border-radius: 50%;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.carousel-arrow:hover {
+  background: #c9c9c9;
+}
+
+/* ----------------------------------------------------------
+   PARTÍCULAS
+---------------------------------------------------------- */
+
+#particles {
+  position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  height: 62px !important;
-  padding: 8px 20px !important;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 1200 !important;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-}
-
-/* header dark override */
-body.dark header,
-body.dark-mode header {
-  background: rgba(8,14,24,0.92) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
-}
-
-/* header links color per theme */
-header a { color: #111827; font-weight: 600; }
-body.dark header a,
-body.dark-mode header a { color: #eef6ff !important; }
-
-/* small logo spacing fix */
-.logo { display: inline-flex; align-items:center; gap:10px; }
-
-/* reduzir margin do conteúdo para compensar header */
-main, .main, .content, .page, .page-content {
-  margin-top: calc(62px + 12px) !important;
-  padding-top: 0 !important;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.15;
+  pointer-events: none;
 }
 
 /* ----------------------------------------------------------
-   PARTICULAS (aparecem em todo o site) - ID esperado: #particles-js
----------------------------------------------------------- */
-#particles-js,
-#particles,
-#particles-background {
-  position: fixed !important;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-}
-
-#particles-js canvas,
-#particles canvas,
-#particles-background canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block !important;
-}
-
-/* partículas por tema */
-body.light #particles-js canvas,
-body.light-mode #particles-js canvas {
-  opacity: 0.30 !important;
-  filter: brightness(0.95) saturate(0.95);
-}
-
-body.dark #particles-js canvas,
-body.dark-mode #particles-js canvas {
-  opacity: 0.9 !important;
-  filter: brightness(1.15) saturate(1.1);
-}
-
-/* mobile adjustments */
-@media (max-width: 700px) {
-  header { padding: 8px 12px !important; height: 56px !important; }
-  main, .main { margin-top: calc(56px + 8px) !important; }
-  #particles-js { opacity: 0.5 !important; }
-}
-
-/* ----------------------------------------------------------
-   CARTÕES / PRODUTOS (garante leitura no dark mode)
----------------------------------------------------------- */
-.product-card,
-.card,
-.category-card,
-.panel,
-.box,
-.admin-box,
-.list-item,
-.table-container {
-  border-radius: 12px;
-  padding: 18px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(15,23,42,0.06);
-  color: #111827;
-  border: 1px solid rgba(10,10,10,0.03);
-}
-
-/* dark override for cards */
-body.dark .product-card,
-body.dark .card,
-body.dark .category-card,
-body.dark .panel,
-body.dark .box,
-body.dark .admin-box,
-body.dark .list-item,
-body.dark .table-container,
-body.dark-mode .product-card,
-body.dark-mode .card,
-body.dark-mode .category-card {
-  background: rgba(255,255,255,0.03) !important;
-  border: 1px solid rgba(255,255,255,0.06) !important;
-  color: #e6e6e6 !important;
-  box-shadow: none !important;
-}
-
-/* título e subtítulos */
-h1, h2, h3, h4 {
-  color: inherit;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-}
-
-/* pequenos ajustes de contraste */
-small, .muted {
-  color: #6b7280;
-}
-body.dark small, body.dark-mode small,
-body.dark .muted, body.dark-mode .muted {
-  color: #b9c2cc !important;
-}
-
-/* ----------------------------------------------------------
-   UTILS — para evitar problemas de contraste em elementos específicos
+   FORM DO LOGOUT (gerado pelo button_to)
 ---------------------------------------------------------- */
 
-/* Buttons in tables and actions */
-.action-link {
-  color: #2563eb;
-  font-weight: 600;
+.logout-btn[type="submit"] {
+  background: transparent;
+  border: none;
 }
-body.dark .action-link,
-body.dark-mode .action-link { color: #7cc7ff !important; }
-
-/* Forçar cor dos textos em elementos que estavam "brancos" no dark */
-.force-dark-text,
-body.dark .force-dark-text,
-body.dark-mode .force-dark-text {
-  color: #e6eef8 !important;
-}
-
-/* elementos a evitar (se tiver algum card branco) */
-.never-dark {
-  background: inherit !important;
-  color: inherit !important;
-  border: none !important;
-}
-
-/* ----------------------------------------------------------
-   SCROLLBAR (sutil)
----------------------------------------------------------- */
-::-webkit-scrollbar { height: 10px; width: 10px; }
-::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.15);
-  border-radius: 8px;
-}
-body.dark ::-webkit-scrollbar-thumb,
-body.dark-mode ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.10);
-}
-
-/* ===========================================================
-   FIM DO ARQUIVO
-   =========================================================== */
